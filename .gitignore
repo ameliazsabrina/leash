@@ -1,0 +1,27 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets: never commit keys, mnemonics or env files
+.env
+.env.*
+!.env.example
+*.key
+*.mnemonic
+gnokey-home/
+
+# Node / Next.js (web/ has its own .gitignore too)
+node_modules/
+.next/
+out/
+coverage/
+*.log
+
+# Gno local state
+contracts/**/gnodev-data/
+
+docs/
+.claude/
+CLAUDE.md
