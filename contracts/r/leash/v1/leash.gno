@@ -15,10 +15,13 @@ var (
 	vaults    avl.Tree // owner address -> int64 ugnot balance
 	tokenBals avl.Tree // balKey(owner, tokenKey) -> int64 GRC20 balance (D-004)
 	tokens    avl.Tree // tokenKey -> *grc20.Token
+
+	pkgPath string // this realm's path, for Render links
 )
 
 // The token list is fixed at deploy; a new token means a new realm version (D-007).
-func init() {
+func init(cur realm) {
+	pkgPath = cur.PkgPath()
 	tokens.Set(lshusd.Key, lshusd.Token)
 }
 
