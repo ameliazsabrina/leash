@@ -23,7 +23,22 @@ func init() {
 }
 
 func balKey(owner address, tokenKey string) string {
-	return owner.String() + "|" + tokenKey
+	return pairKey(owner, tokenKey)
+}
+
+func allowKey(agent address, tokenKey string) string {
+	return pairKey(agent, tokenKey)
+}
+
+func pairKey(addr address, tokenKey string) string {
+	return addr.String() + "|" + tokenKey
+}
+
+// validToken accepts "ugnot" as well as listed GRC20 keys, unlike mustToken.
+func validToken(tokenKey string) {
+	if tokenKey != ugnot {
+		mustToken(tokenKey)
+	}
 }
 
 func mustToken(tokenKey string) *grc20.Token {
