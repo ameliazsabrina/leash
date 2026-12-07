@@ -24,6 +24,18 @@ make dev-chain        # gnodev: local chain + gnoweb with our packages loaded
 make web-dev          # Next.js dashboard + MCP server on http://localhost:3000
 ```
 
+## Deployment
+
+Live on the Onyx testnet (`onyx-1`), under the namespace `nym-leash001`, deployed Dec 7 by `g1vndnq4f93xk4mlnsyjjy0ch7mfy3ukdm0gxuf4`.
+
+| Package | Path | Block | Deploy tx |
+|---|---|---|---|
+| Period math | [`gno.land/p/nym-leash001/allowance`](https://onyx.testnets.gno.land/p/nym-leash001/allowance) | 1687174 | `QFNP8GU3stoJDsbSSE4Wkau6Em0BQqTfvbsZusqS2bg=` |
+| Demo token lshUSD | [`gno.land/r/nym-leash001/lshusd`](https://onyx.testnets.gno.land/r/nym-leash001/lshusd) | 1687183 | `Ypk7VzlnZyWFm72I25NP18tPZrwHcSySCwzuuRUEzTs=` |
+| Vault realm | [`gno.land/r/nym-leash001/leash/v1`](https://onyx.testnets.gno.land/r/nym-leash001/leash/v1) | 1687191 | `kefVDdbvQ5FywCSfuW6dNnBwcKMNZ3PSO4EHNk52mrQ=` |
+
+lshUSD is listed in `gno.land/r/nt/grc20reg/v0` as `gno.land/r/nym-leash001/lshusd.lshUSD`.
+
 ## Docs
 
 - [docs/README.md](docs/README.md): index and reading order
