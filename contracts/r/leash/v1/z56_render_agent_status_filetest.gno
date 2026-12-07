@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"gno.land/p/nt/testutils/v0"
-	leash "gno.land/r/leashdev/leash/v1"
-	"gno.land/r/leashdev/lshusd"
+	leash "gno.land/r/nym-leash001/leash/v1"
+	"gno.land/r/nym-leash001/lshusd"
 )
 
 func main(cur realm) {
@@ -18,7 +18,7 @@ func main(cur realm) {
 	revoked := testutils.TestAddress("agentA")
 	stranger := testutils.TestAddress("bob")
 	shop := testutils.TestAddress("shop")
-	vault := chain.PackageAddress("gno.land/r/leashdev/leash/v1")
+	vault := chain.PackageAddress("gno.land/r/nym-leash001/leash/v1")
 	now := time.Now().Unix()
 
 	testing.IssueCoins(vault, chain.Coins{{"ugnot", 1000}})
@@ -43,7 +43,7 @@ func main(cur realm) {
 // Output:
 // # Agent g1v9nk2mn5ta047h6lta047h6lta047h6lphdy24
 //
-// Owner: [g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh](/r/leashdev/leash/v1:owner/g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh)
+// Owner: [g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh](/r/nym-leash001/leash/v1:owner/g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh)
 //
 // ## GNOT
 //
@@ -78,7 +78,7 @@ func main(cur realm) {
 //
 // # Agent g1v9nk2mn5g9047h6lta047h6lta047h6lwwt6rc
 //
-// Owner: [g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh](/r/leashdev/leash/v1:owner/g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh)
+// Owner: [g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh](/r/nym-leash001/leash/v1:owner/g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh)
 //
 // No allowances.
 //

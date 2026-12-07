@@ -1,9 +1,9 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
 import (
-	leash "gno.land/r/leashdev/leash/v1"
+	leash "gno.land/r/nym-leash001/leash/v1"
 )
 
 func main() {

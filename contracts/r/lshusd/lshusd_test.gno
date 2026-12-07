@@ -8,7 +8,7 @@ import (
 )
 
 func TestKey(t *testing.T) {
-	uassert.Equal(t, "gno.land/r/leashdev/lshusd.lshUSD", Key)
+	uassert.Equal(t, "gno.land/r/nym-leash001/lshusd.lshUSD", Key)
 }
 
 func TestFaucetOncePerDay(cur realm, t *testing.T) {

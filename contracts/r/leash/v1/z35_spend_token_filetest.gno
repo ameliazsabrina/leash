@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
@@ -8,15 +8,15 @@ import (
 	"time"
 
 	"gno.land/p/nt/testutils/v0"
-	leash "gno.land/r/leashdev/leash/v1"
-	"gno.land/r/leashdev/lshusd"
+	leash "gno.land/r/nym-leash001/leash/v1"
+	"gno.land/r/nym-leash001/lshusd"
 )
 
 func main(cur realm) {
 	alice := testutils.TestAddress("alice")
 	agent := testutils.TestAddress("agent")
 	shop := testutils.TestAddress("shop")
-	vault := chain.PackageAddress("gno.land/r/leashdev/leash/v1")
+	vault := chain.PackageAddress("gno.land/r/nym-leash001/leash/v1")
 	now := time.Now().Unix()
 
 	testing.SetRealm(testing.NewUserRealm(alice))
@@ -33,7 +33,7 @@ func main(cur realm) {
 
 // Output:
 // 800 200 800
-// {"owner":"g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh","agent":"g1v9nk2mn5ta047h6lta047h6lta047h6lphdy24","token":"gno.land/r/leashdev/lshusd.lshUSD","perPeriod":"500","periodSec":"3600","perTxCap":"0","expiresAt":"0","recipients":["g1wd5x7uzlta047h6lta047h6lta047h6lw8qs6c"],"spent":"200","remaining":"300","windowEnd":"1234571490"}
+// {"owner":"g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh","agent":"g1v9nk2mn5ta047h6lta047h6lta047h6lphdy24","token":"gno.land/r/nym-leash001/lshusd.lshUSD","perPeriod":"500","periodSec":"3600","perTxCap":"0","expiresAt":"0","recipients":["g1wd5x7uzlta047h6lta047h6lta047h6lw8qs6c"],"spent":"200","remaining":"300","windowEnd":"1234571490"}
 
 // Events:
 // [
@@ -42,7 +42,7 @@ func main(cur realm) {
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "from",
@@ -64,7 +64,7 @@ func main(cur realm) {
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "owner",
@@ -72,7 +72,7 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "spender",
-//         "value": "g10ht4uhzsdqr2ajv5cjkuk3hxauhtt4hl46kmxt"
+//         "value": "g1wh2g3sszqrxll8t6ngqpax6p0whqg3wms0lcrs"
 //       },
 //       {
 //         "key": "value",
@@ -86,7 +86,7 @@ func main(cur realm) {
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "from",
@@ -94,7 +94,7 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "to",
-//         "value": "g10ht4uhzsdqr2ajv5cjkuk3hxauhtt4hl46kmxt"
+//         "value": "g1wh2g3sszqrxll8t6ngqpax6p0whqg3wms0lcrs"
 //       },
 //       {
 //         "key": "value",
@@ -112,14 +112,14 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD"
 //       },
 //       {
 //         "key": "amount",
 //         "value": "1000"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   },
 //   {
 //     "type": "AllowanceSet",
@@ -134,7 +134,7 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD"
 //       },
 //       {
 //         "key": "perPeriod",
@@ -153,18 +153,18 @@ func main(cur realm) {
 //         "value": "0"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   },
 //   {
 //     "type": "Transfer",
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "from",
-//         "value": "g10ht4uhzsdqr2ajv5cjkuk3hxauhtt4hl46kmxt"
+//         "value": "g1wh2g3sszqrxll8t6ngqpax6p0whqg3wms0lcrs"
 //       },
 //       {
 //         "key": "to",
@@ -190,7 +190,7 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD"
 //       },
 //       {
 //         "key": "to",
@@ -213,6 +213,6 @@ func main(cur realm) {
 //         "value": "1234571490"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   }
 // ]

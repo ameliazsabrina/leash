@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
@@ -7,13 +7,13 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	leash "gno.land/r/leashdev/leash/v1"
-	"gno.land/r/leashdev/lshusd"
+	leash "gno.land/r/nym-leash001/leash/v1"
+	"gno.land/r/nym-leash001/lshusd"
 )
 
 func main(cur realm) {
 	alice := testutils.TestAddress("alice")
-	vault := chain.PackageAddress("gno.land/r/leashdev/leash/v1")
+	vault := chain.PackageAddress("gno.land/r/nym-leash001/leash/v1")
 	testing.SetRealm(testing.NewUserRealm(alice))
 	lshusd.Faucet(cross(cur))
 	lshusd.Approve(cross(cur), vault, 400_000_000)
@@ -34,7 +34,7 @@ func main(cur realm) {
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "from",
@@ -56,7 +56,7 @@ func main(cur realm) {
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "owner",
@@ -64,7 +64,7 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "spender",
-//         "value": "g10ht4uhzsdqr2ajv5cjkuk3hxauhtt4hl46kmxt"
+//         "value": "g1wh2g3sszqrxll8t6ngqpax6p0whqg3wms0lcrs"
 //       },
 //       {
 //         "key": "value",
@@ -78,7 +78,7 @@ func main(cur realm) {
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "from",
@@ -86,7 +86,7 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "to",
-//         "value": "g10ht4uhzsdqr2ajv5cjkuk3hxauhtt4hl46kmxt"
+//         "value": "g1wh2g3sszqrxll8t6ngqpax6p0whqg3wms0lcrs"
 //       },
 //       {
 //         "key": "value",
@@ -104,25 +104,25 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD"
 //       },
 //       {
 //         "key": "amount",
 //         "value": "400000000"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   },
 //   {
 //     "type": "Transfer",
 //     "attrs": [
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD.0000000"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD.0000000"
 //       },
 //       {
 //         "key": "from",
-//         "value": "g10ht4uhzsdqr2ajv5cjkuk3hxauhtt4hl46kmxt"
+//         "value": "g1wh2g3sszqrxll8t6ngqpax6p0whqg3wms0lcrs"
 //       },
 //       {
 //         "key": "to",
@@ -144,13 +144,13 @@ func main(cur realm) {
 //       },
 //       {
 //         "key": "token",
-//         "value": "gno.land/r/leashdev/lshusd.lshUSD"
+//         "value": "gno.land/r/nym-leash001/lshusd.lshUSD"
 //       },
 //       {
 //         "key": "amount",
 //         "value": "150000000"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   }
 // ]

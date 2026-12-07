@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
@@ -8,14 +8,14 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	leash "gno.land/r/leashdev/leash/v1"
-	"gno.land/r/leashdev/lshusd"
+	leash "gno.land/r/nym-leash001/leash/v1"
+	"gno.land/r/nym-leash001/lshusd"
 )
 
 func main(cur realm) {
 	alice := testutils.TestAddress("alice")
 	bob := testutils.TestAddress("bob")
-	vault := chain.PackageAddress("gno.land/r/leashdev/leash/v1")
+	vault := chain.PackageAddress("gno.land/r/nym-leash001/leash/v1")
 	bank := banker.NewReadonlyBanker()
 
 	testing.IssueCoins(vault, chain.Coins{{"ugnot", 700}})

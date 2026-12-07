@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	leash "gno.land/r/leashdev/leash/v1"
-	"gno.land/r/leashdev/lshusd"
+	leash "gno.land/r/nym-leash001/leash/v1"
+	"gno.land/r/nym-leash001/lshusd"
 )
 
 func main(cur realm) {
@@ -16,7 +16,7 @@ func main(cur realm) {
 	bob := testutils.TestAddress("bob")
 	agentA := testutils.TestAddress("agentA")
 	agentB := testutils.TestAddress("agentB")
-	vault := chain.PackageAddress("gno.land/r/leashdev/leash/v1")
+	vault := chain.PackageAddress("gno.land/r/nym-leash001/leash/v1")
 	println("alice", alice)
 	println("bob", bob)
 	println("agentA", agentA)
@@ -46,7 +46,7 @@ func main(cur realm) {
 //
 // # Owner g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh
 //
-// [Leash home](/r/leashdev/leash/v1)
+// [Leash home](/r/nym-leash001/leash/v1)
 //
 // ## Balances
 //
@@ -57,12 +57,12 @@ func main(cur realm) {
 //
 // ## Agents
 //
-// - [g1v9nk2mn5g9047h6lta047h6lta047h6lwwt6rc](/r/leashdev/leash/v1:agent/g1v9nk2mn5g9047h6lta047h6lta047h6lwwt6rc)
-// - [g1v9nk2mn5gf047h6lta047h6lta047h6lxhhswc](/r/leashdev/leash/v1:agent/g1v9nk2mn5gf047h6lta047h6lta047h6lxhhswc)
+// - [g1v9nk2mn5g9047h6lta047h6lta047h6lwwt6rc](/r/nym-leash001/leash/v1:agent/g1v9nk2mn5g9047h6lta047h6lta047h6lwwt6rc)
+// - [g1v9nk2mn5gf047h6lta047h6lta047h6lxhhswc](/r/nym-leash001/leash/v1:agent/g1v9nk2mn5gf047h6lta047h6lta047h6lxhhswc)
 //
 // # Owner g1vfhkyh6lta047h6lta047h6lta047h6l03vdhu
 //
-// [Leash home](/r/leashdev/leash/v1)
+// [Leash home](/r/nym-leash001/leash/v1)
 //
 // ## Balances
 //

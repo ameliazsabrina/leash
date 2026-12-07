@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"gno.land/p/leashdev/allowance"
+	"gno.land/p/nym-leash001/allowance"
 )
 
 // GetBalance returns owner's vault balance in base units. tokenKey is "ugnot" or a key from the token list.

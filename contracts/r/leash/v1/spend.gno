@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"time"
 
-	"gno.land/p/leashdev/allowance"
+	"gno.land/p/nym-leash001/allowance"
 )
 
 // Spend pays amount of tokenKey from the owner's vault to `to`, within the caller's allowance.

@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	"gno.land/p/leashdev/allowance"
 	"gno.land/p/nt/avl/v0"
+	"gno.land/p/nym-leash001/allowance"
 )
 
 const maxRecipients = 10

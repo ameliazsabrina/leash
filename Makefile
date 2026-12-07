@@ -1,6 +1,6 @@
 # Leash: root task runner. Run `make help`.
 
-NAMESPACE   ?= leashdev
+NAMESPACE   ?= nym-leash001
 CHAIN_ID    ?= onyx-1
 REMOTE      ?= # Onyx RPC, e.g. https://rpc.<onyx-host>:443 (see docs/setup.md)
 KEY         ?= leash-deployer

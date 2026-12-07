@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	leash "gno.land/r/leashdev/leash/v1"
+	leash "gno.land/r/nym-leash001/leash/v1"
 )
 
 func main(cur realm) {

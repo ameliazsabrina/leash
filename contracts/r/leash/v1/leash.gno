@@ -6,7 +6,7 @@ import (
 
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/grc20/v0"
-	"gno.land/r/leashdev/lshusd"
+	"gno.land/r/nym-leash001/lshusd"
 )
 
 const ugnot = "ugnot"

@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/leashdev/test
+// PKGPATH: gno.land/r/nym-leash001/test
 
 package test
 
@@ -8,12 +8,12 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	leash "gno.land/r/leashdev/leash/v1"
+	leash "gno.land/r/nym-leash001/leash/v1"
 )
 
 func main(cur realm) {
 	alice := testutils.TestAddress("alice")
-	vault := chain.PackageAddress("gno.land/r/leashdev/leash/v1")
+	vault := chain.PackageAddress("gno.land/r/nym-leash001/leash/v1")
 	testing.IssueCoins(vault, chain.Coins{{"ugnot", 500}})
 	testing.SetOriginSend(chain.Coins{{"ugnot", 500}})
 	testing.SetRealm(testing.NewUserRealm(alice))
@@ -48,7 +48,7 @@ func main(cur realm) {
 //         "value": "500"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   },
 //   {
 //     "type": "Withdrawn",
@@ -66,7 +66,7 @@ func main(cur realm) {
 //         "value": "200"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   },
 //   {
 //     "type": "Withdrawn",
@@ -84,6 +84,6 @@ func main(cur realm) {
 //         "value": "300"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/leashdev/leash/v1"
+//     "pkg_path": "gno.land/r/nym-leash001/leash/v1"
 //   }
 // ]

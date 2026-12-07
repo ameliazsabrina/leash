@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"gno.land/p/leashdev/allowance"
+	"gno.land/p/nym-leash001/allowance"
 )
 
 func Render(path string) string {
