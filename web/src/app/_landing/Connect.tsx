@@ -1,0 +1,150 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { SectionHead } from "./Window";
+
+const MCP_URL = "https://<host>/api/mcp/a/<agentId>";
+
+const CLIENTS = [
+  {
+    name: "Claude Code",
+    where: "In a terminal",
+    code: `claude mcp add --transport http leash ${MCP_URL}`,
+  },
+  {
+    name: "Claude app",
+    where: "Settings → Connectors → Add custom connector, then paste",
+    code: MCP_URL,
+  },
+  {
+    name: "Cursor",
+    where: "~/.cursor/mcp.json",
+    code: `{\n  "mcpServers": {\n    "leash": {\n      "url": "${MCP_URL}"\n    }\n  }\n}`,
+  },
+  {
+    name: "Codex",
+    where: "~/.codex/config.toml",
+    code: `[mcp_servers.leash]\nurl = "${MCP_URL}"`,
+  },
+  {
+    name: "Other",
+    where: "Clients that only speak stdio",
+    code: `npx mcp-remote ${MCP_URL}`,
+  },
+];
+
+const STEPS = [
+  "Create an agent in the dashboard and sign its allowance in Adena.",
+  "Paste the agent's MCP URL into Claude, Cursor, Codex or any MCP client.",
+  "Ask the agent to pay. A refusal comes back with the realm's error code.",
+];
+
+const SKILL_LINE = "Read https://<host>/SKILL.md and connect to Leash.";
+
+export function Connect() {
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const base = useId();
+  const client = CLIENTS[active];
+
+  const onKey = (e: KeyboardEvent) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (active + step + CLIENTS.length) % CLIENTS.length;
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
+
+  return (
+    <section id="connect" className="scroll-mt-14">
+      <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8 md:py-24">
+        <SectionHead eyebrow="connect" title="Paste" mark="one URL." />
+
+        <ol className="mt-12 grid gap-5 md:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <li key={step} className="card flex gap-3 p-4 text-sm leading-relaxed">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded border-[1.5px] border-ink bg-yellow text-xs font-bold">
+                {i + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+
+        <div className="card mt-10 overflow-hidden">
+          <div className="flex flex-wrap items-stretch justify-between border-b-[1.5px] border-ink">
+            <div role="tablist" aria-label="MCP clients" onKeyDown={onKey} className="flex overflow-x-auto">
+              {CLIENTS.map((c, i) => (
+                <button
+                  key={c.name}
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
+                  id={`${base}-tab-${i}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={i === active}
+                  aria-controls={`${base}-panel`}
+                  tabIndex={i === active ? 0 : -1}
+                  onClick={() => setActive(i)}
+                  className="label min-h-11 shrink-0 border-r-[1.5px] border-ink px-4 uppercase transition-colors duration-150 hover:bg-paper aria-selected:bg-yellow"
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
+            <p className="flex min-h-11 items-center px-4 text-xs text-ink/60">{client.where}</p>
+          </div>
+          <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${active}`}>
+            <Snippet code={client.code} />
+          </div>
+        </div>
+
+        <p className="mt-10 text-sm">Or paste this into a chat with any agent:</p>
+        <div className="card mt-3 overflow-hidden">
+          <Snippet code={SKILL_LINE} />
+        </div>
+
+        <p className="mt-8 text-sm leading-relaxed text-ink/70">
+          You get the URL when you create an agent in the dashboard.{" "}
+          <span className="rounded border border-ink px-1.5 py-0.5 text-xs font-semibold text-ink">
+            dashboard: Dec 14
+          </span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Snippet({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(id);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="flex items-start gap-3 p-4">
+      <pre className="min-w-0 flex-1 overflow-x-auto py-2 text-sm leading-relaxed">
+        <code>{code}</code>
+      </pre>
+      <button type="button" onClick={copy} className="btn shrink-0 bg-white text-xs">
+        {copied ? "Copied" : "Copy"}
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Copied to clipboard" : ""}
+      </span>
+    </div>
+  );
+}

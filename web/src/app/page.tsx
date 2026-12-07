@@ -1,14 +1,49 @@
+import { links, realmWebPath } from "@/lib/links";
+import { Connect } from "./_landing/Connect";
+import { ControlDemo } from "./_landing/ControlDemo";
+import { Crt } from "./_landing/Crt";
+import { Footer } from "./_landing/Footer";
+import { Hero } from "./_landing/Hero";
+import { HowItWorks } from "./_landing/HowItWorks";
+import { Nav } from "./_landing/Nav";
+import { Pricing } from "./_landing/Pricing";
+import { ReadIt } from "./_landing/ReadIt";
+import { Roadmap } from "./_landing/Roadmap";
+import { SmoothScroll } from "./_landing/SmoothScroll";
+import { Why } from "./_landing/Why";
+
 export default function Home() {
+  // Until NEXT_PUBLIC_GNOWEB_URL is set, the vault links point at the realm source.
+  const vault = links.gnowebRealm
+    ? { href: links.gnowebRealm, label: "Read the vault on gnoweb" }
+    : { href: links.realmSource, label: "Read the vault realm" };
+
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 px-6 py-24">
-      <h1 className="text-4xl font-semibold tracking-tight">Leash</h1>
-      <p className="text-lg text-zinc-600 dark:text-zinc-400">
-        Give an AI agent a Gno.land budget it cannot exceed. Deposit into the vault, set a
-        limit per agent, and connect the agent with one MCP URL.
-      </p>
-      <p className="text-sm text-zinc-500">
-        Dashboard under construction. Agents connect at <code>/api/mcp</code>.
-      </p>
-    </main>
+    <>
+      <Nav github={links.github} />
+      <main className="flex-1">
+        <Hero vault={vault} realmPath={realmWebPath} />
+        <Why />
+        <HowItWorks />
+        <ControlDemo realm={realmWebPath} />
+        <ReadIt
+          realmPath={realmWebPath}
+          live={{ href: vault.href, label: links.gnowebRealm ? "Open the live realm" : "Read the realm source" }}
+        />
+        <Connect />
+        <Roadmap />
+        <Pricing />
+      </main>
+      <Footer
+        chainId={links.chainId}
+        links={[
+          { label: "GitHub", href: links.github },
+          { label: links.gnowebRealm ? "gnoweb" : "Realm source", href: vault.href },
+          { label: "Docs", href: links.docs },
+        ]}
+      />
+      <SmoothScroll />
+      <Crt />
+    </>
   );
 }

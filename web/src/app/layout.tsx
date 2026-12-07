@@ -1,29 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistPixelLine } from "geist/font/pixel/line";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Leash: spending limits for AI agents on Gno.land";
+const description =
+  "Your funds stay in a vault realm on Gno.land. Each agent gets its own allowance per period, and the realm refuses any payment over it.";
 
 export const metadata: Metadata = {
-  title: "Leash",
-  description: "Spending limits for AI agents on Gno.land",
+  title,
+  description,
+  openGraph: { title, description, type: "website", siteName: "Leash" },
+  twitter: { card: "summary", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${GeistMono.variable} ${GeistPixelLine.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col bg-paper font-mono text-ink">{children}</body>
     </html>
   );
 }

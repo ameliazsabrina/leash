@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #ede7e2;
+  --color-ink: #000;
+  --color-yellow: #f5ff7d;
+  --color-red: #f27b6b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-geist-pixel-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility label {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 600;
+}
+
+@utility title {
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Hard offset shadow. Dark sections set --card-shadow / --btn-shadow to paper so it stays visible. */
+@utility card {
+  --btn-shadow: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 10px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 0 var(--card-shadow, var(--color-ink));
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 0 var(--btn-shadow, var(--color-ink));
+  transition:
+    translate 120ms ease-out,
+    box-shadow 120ms ease-out;
+
+  &:hover {
+    translate: 1px 1px;
+    box-shadow: 2px 2px 0 0 var(--btn-shadow, var(--color-ink));
+  }
+
+  &:active {
+    translate: 3px 3px;
+    box-shadow: 0 0 0 0 transparent;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
   }
 }
 
+@utility on-dark {
+  --card-shadow: var(--color-paper);
+  --btn-shadow: var(--color-paper);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+html:has(.crt) {
+  filter: url(#crt-chroma);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 3px;
+}
+
+.crt > div {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.crt .crt-grain {
+  inset: -50%;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.7'/></svg>");
+  animation: grain 0.4s steps(4) infinite;
+}
+
+.crt .crt-vignette {
+  background: radial-gradient(ellipse 130% 90% at 50% 50%, transparent 65%, rgb(0 0 0 / 0.35) 100%);
+}
+
+.crt .crt-glare {
+  background: radial-gradient(ellipse 80% 50% at 30% 20%, rgb(255 255 255 / 0.05), transparent 60%);
+}
+
+/* Lighter than a pure-blue page would need: dark lines over paper sections cost text contrast. */
+.crt .crt-scanlines {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 3px);
+}
+
+.crt .crt-bezel {
+  box-shadow:
+    inset 0 0 60px 10px rgb(0 0 0 / 0.35),
+    inset 0 0 160px 40px rgb(0 0 0 / 0.18);
+}
+
+@keyframes grain {
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-2%, -2%);
+  }
+}
+
+@media (prefers-contrast: more) {
+  html:has(.crt) {
+    filter: none;
+  }
+
+  .crt {
+    display: none;
+  }
+}
+
+.row-in {
+  animation: row-in 240ms steps(3, end) both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-in,
+  .crt .crt-grain {
+    animation: none;
+  }
+
+  .btn,
+  .btn:hover,
+  .btn:active {
+    transition: none;
+    translate: none;
+  }
 }
