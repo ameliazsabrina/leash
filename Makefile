@@ -9,7 +9,7 @@ GAS_FEE     ?= 1000000ugnot
 
 PKG_ALLOWANCE = gno.land/p/$(NAMESPACE)/allowance
 PKG_LSHUSD    = gno.land/r/$(NAMESPACE)/lshusd
-PKG_LEASH     = gno.land/r/$(NAMESPACE)/leash/v1
+PKG_LEASH     = gno.land/r/$(NAMESPACE)/leash/v2
 
 .PHONY: help contracts-test contracts-lint dev-chain web-install web-dev web-build deploy-allowance deploy-lshusd deploy-leash
 
@@ -23,7 +23,7 @@ contracts-lint: ## Lint the Gno code
 	cd contracts && gno lint ./...
 
 dev-chain: ## Local chain + gnoweb with our packages loaded (gnodev)
-	cd contracts && gnodev ./p/allowance ./r/lshusd ./r/leash/v1
+	cd contracts && gnodev ./p/allowance ./r/lshusd ./r/leash/v2
 
 web-install: ## Install web dependencies
 	cd web && pnpm install
@@ -42,6 +42,6 @@ deploy-lshusd: ## Deploy r/lshusd, the demo GRC20, to $(CHAIN_ID)
 	gnokey maketx addpkg -pkgdir contracts/r/lshusd -pkgpath $(PKG_LSHUSD) \
 		-gas-fee $(GAS_FEE) -gas-wanted $(GAS_WANTED) -broadcast -chainid $(CHAIN_ID) -remote $(REMOTE) $(KEY)
 
-deploy-leash: ## Deploy r/leash/v1 to $(CHAIN_ID) (deploy allowance and lshusd first)
-	gnokey maketx addpkg -pkgdir contracts/r/leash/v1 -pkgpath $(PKG_LEASH) \
+deploy-leash: ## Deploy r/leash/v2 to $(CHAIN_ID) (deploy allowance and lshusd first)
+	gnokey maketx addpkg -pkgdir contracts/r/leash/v2 -pkgpath $(PKG_LEASH) \
 		-gas-fee $(GAS_FEE) -gas-wanted $(GAS_WANTED) -broadcast -chainid $(CHAIN_ID) -remote $(REMOTE) $(KEY)

@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * Error codes the leash realm panics with (contracts/r/leash/v1/errors.gno).
+ * Error codes the leash realm panics with (contracts/r/leash/v2/errors.gno).
  * Keep this list and the realm's in step: add codes, never rename.
  */
 export const LEASH_ERRORS = {
@@ -21,6 +21,7 @@ export const LEASH_ERRORS = {
   ErrBadDenom: "Only ugnot can be deposited.",
   ErrTooManyRecipients: "The recipient allowlist is too long.",
   ErrOverflow: "That deposit would push the vault balance past the largest amount it can hold.",
+  ErrInvalidAddress: "The agent or a recipient is not a valid gno address.",
 } as const;
 
 export type LeashErrorCode = keyof typeof LEASH_ERRORS;
