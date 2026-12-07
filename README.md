@@ -10,7 +10,7 @@ Target: Gnome Tavern hackathon, submissions close **Dec 18, 2026 01:00 UTC**. Ne
 
 | Folder | What it holds |
 |---|---|
-| [`contracts/`](contracts/) | Gno code: the `r/<ns>/leash/v1` vault realm and the `p/<ns>/allowance` pure package |
+| [`contracts/`](contracts/) | Gno code: the `r/<ns>/leash/v2` vault realm and the `p/<ns>/allowance` pure package |
 | [`web/`](web/) | One Next.js app: owner dashboard (frontend) plus API routes and the MCP server (backend) |
 | [`docs/`](docs/) | Spec, architecture, build guides, decisions and the build plan. **Start here.** |
 
@@ -32,7 +32,8 @@ Live on the Onyx testnet (`onyx-1`), under the namespace `nym-leash001`, deploye
 |---|---|---|---|
 | Period math | [`gno.land/p/nym-leash001/allowance`](https://onyx.testnets.gno.land/p/nym-leash001/allowance) | 1687174 | `QFNP8GU3stoJDsbSSE4Wkau6Em0BQqTfvbsZusqS2bg=` |
 | Demo token lshUSD | [`gno.land/r/nym-leash001/lshusd`](https://onyx.testnets.gno.land/r/nym-leash001/lshusd) | 1687183 | `Ypk7VzlnZyWFm72I25NP18tPZrwHcSySCwzuuRUEzTs=` |
-| Vault realm | [`gno.land/r/nym-leash001/leash/v1`](https://onyx.testnets.gno.land/r/nym-leash001/leash/v1) | 1687191 | `kefVDdbvQ5FywCSfuW6dNnBwcKMNZ3PSO4EHNk52mrQ=` |
+| Vault realm | [`gno.land/r/nym-leash001/leash/v2`](https://onyx.testnets.gno.land/r/nym-leash001/leash/v2) | 1691087 | `CCx+8O956tD6HlxgMUtq/UYYNIXN8Az7PetdM774KBQ=` |
+| Vault realm v1 (superseded: its `SetAllowance` can't be called on Onyx) | [`gno.land/r/nym-leash001/leash/v1`](https://onyx.testnets.gno.land/r/nym-leash001/leash/v1) | 1687191 | `kefVDdbvQ5FywCSfuW6dNnBwcKMNZ3PSO4EHNk52mrQ=` |
 
 lshUSD is listed in `gno.land/r/nt/grc20reg/v0` as `gno.land/r/nym-leash001/lshusd.lshUSD`.
 
