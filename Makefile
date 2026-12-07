@@ -4,7 +4,7 @@ NAMESPACE   ?= nym-leash001
 CHAIN_ID    ?= onyx-1
 REMOTE      ?= # Onyx RPC, e.g. https://rpc.<onyx-host>:443 (see docs/setup.md)
 KEY         ?= leash-deployer
-GAS_WANTED  ?= 20000000
+GAS_WANTED  ?= 150000000
 GAS_FEE     ?= 1000000ugnot
 
 PKG_ALLOWANCE = gno.land/p/$(NAMESPACE)/allowance
