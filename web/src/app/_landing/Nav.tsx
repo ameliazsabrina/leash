@@ -8,7 +8,7 @@ const ITEMS = [
   { href: "#pricing", label: "Pricing" },
 ];
 
-export function Nav({ github }: { github: string }) {
+export function Nav({ signIn }: { signIn: string }) {
   return (
     <header className="sticky top-0 z-40 bg-ink/95 text-paper backdrop-blur-sm [--btn-shadow:var(--color-paper)]">
       <nav
@@ -16,7 +16,7 @@ export function Nav({ github }: { github: string }) {
         className="mx-auto flex h-14 w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8"
       >
         <a href="#top" className="flex min-h-11 items-center">
-          <LeashLogo className="h-6 w-auto" />
+          <LeashLogo className="h-4 w-auto" />
         </a>
         <ul className="hidden items-center gap-1 md:flex">
           {ITEMS.map((item) => (
@@ -30,8 +30,8 @@ export function Nav({ github }: { github: string }) {
             </li>
           ))}
         </ul>
-        <a href={github} className="btn bg-yellow text-xs text-ink">
-          GitHub
+        <a href={signIn} className="btn bg-yellow text-xs text-ink">
+          Sign in
         </a>
       </nav>
     </header>

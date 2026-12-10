@@ -7,7 +7,7 @@ const ROWS = [
   ["Per-transfer cap", "4"],
 ];
 
-export function ReadIt({ realmPath, live }: { realmPath: string; live: { href: string; label: string } }) {
+export function ReadIt({ realmPath }: { realmPath: string }) {
   return (
     <section aria-labelledby="read-it" className="on-dark">
       <div className="mx-auto grid w-full max-w-[76rem] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12">
@@ -20,14 +20,17 @@ export function ReadIt({ realmPath, live }: { realmPath: string; live: { href: s
             mark="a page on chain."
             lead="The realm renders each agent's allowance as a gnoweb page. You, the agent's users or a judge can check what it may spend and what it has spent, with no login and no Leash server in between."
           />
-          <a href={live.href} className="btn mt-8 bg-yellow text-ink">
-            {live.label} <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
-        <Window title={`gnoweb · ${realmPath}:agent/…`} aside="sample" className="min-w-0 lg:col-span-7">
+        <Window
+          title={`gnoweb · ${realmPath}:agent/…`}
+          aside="sample"
+          className="min-w-0 lg:col-span-7"
+        >
           <div className="p-5 md:p-6">
-            <p className="text-2xl font-bold tracking-tight">Agent &lt;shopper address&gt;</p>
+            <p className="text-2xl font-bold tracking-tight">
+              Agent &lt;shopper address&gt;
+            </p>
             <p className="mt-6 font-bold">GNOT</p>
             <table className="mt-3 w-full text-sm">
               <tbody>

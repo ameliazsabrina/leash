@@ -1,9 +1,5 @@
 import "server-only";
 
-/**
- * Error codes the leash realm panics with (contracts/r/leash/v2/errors.gno).
- * Keep this list and the realm's in step: add codes, never rename.
- */
 export const LEASH_ERRORS = {
   ErrNoAllowance: "This agent has no allowance for that token. The owner may have revoked it.",
   ErrExpired: "This agent's allowance has expired. Ask the owner to renew it.",
@@ -31,7 +27,6 @@ export interface Refusal {
   message: string;
 }
 
-/** Finds a leash error code in a panic or simulation error message. */
 export function parseRefusal(raw: string): Refusal | null {
   const match = raw.match(/\b(Err[A-Za-z]+):/);
   if (!match || !(match[1] in LEASH_ERRORS)) return null;

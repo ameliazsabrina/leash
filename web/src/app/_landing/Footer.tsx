@@ -12,7 +12,7 @@ export function Footer({
       <div className="mx-auto w-full max-w-[76rem] px-5 pt-12 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <a href="#top" className="flex min-h-11 items-center">
-            <LeashLogo className="h-7 w-auto" />
+            <LeashLogo className="h-5 w-auto" />
           </a>
           <ul className="flex flex-wrap items-center gap-x-6">
             {links.map((l) => (

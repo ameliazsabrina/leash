@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:agent": "tsx --conditions=react-server --env-file=.env.local scripts/seed-agent.ts",
+    "test:tools": "tsx --conditions=react-server --env-file=.env.local scripts/tool-contract-test.ts"
   },
   "dependencies": {
     "@gnolang/gno-js-client": "^4.0.0",
@@ -30,7 +32,11 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@10.28.2"
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=20.19"
+  }
 }

@@ -13,34 +13,22 @@ import { SmoothScroll } from "./_landing/SmoothScroll";
 import { Why } from "./_landing/Why";
 
 export default function Home() {
-  // Until NEXT_PUBLIC_GNOWEB_URL is set, the vault links point at the realm source.
-  const vault = links.gnowebRealm
-    ? { href: links.gnowebRealm, label: "Read the vault on gnoweb" }
-    : { href: links.realmSource, label: "Read the vault realm" };
-
   return (
     <>
-      <Nav github={links.github} />
+      <Nav signIn={links.signIn} />
       <main className="flex-1">
-        <Hero vault={vault} realmPath={realmWebPath} />
+        <Hero realmPath={realmWebPath} />
         <Why />
         <HowItWorks />
         <ControlDemo realm={realmWebPath} />
-        <ReadIt
-          realmPath={realmWebPath}
-          live={{ href: vault.href, label: links.gnowebRealm ? "Open the live realm" : "Read the realm source" }}
-        />
+        <ReadIt realmPath={realmWebPath} />
         <Connect />
         <Roadmap />
         <Pricing />
       </main>
       <Footer
         chainId={links.chainId}
-        links={[
-          { label: "GitHub", href: links.github },
-          { label: links.gnowebRealm ? "gnoweb" : "Realm source", href: vault.href },
-          { label: "Docs", href: links.docs },
-        ]}
+        links={[{ label: "Sign in", href: links.signIn }]}
       />
       <SmoothScroll />
       <Crt />

@@ -21,7 +21,6 @@ export type ServerEnv = z.infer<typeof schema>;
 
 let cached: ServerEnv | undefined;
 
-/** Server environment, validated on first use (not at build time). */
 export function env(): ServerEnv {
   cached ??= schema.parse(process.env);
   return cached;
