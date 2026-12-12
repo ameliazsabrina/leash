@@ -98,3 +98,9 @@ export async function waitForTx(hash: string, timeoutMs: number): Promise<TxLook
     await new Promise((res) => setTimeout(res, 1000));
   }
 }
+
+export async function getWalletBalance(address: string, tokenKey: string): Promise<bigint> {
+  if (tokenKey === "ugnot") return getGasBalance(address);
+  const pkg = tokenKey.slice(0, tokenKey.lastIndexOf("."));
+  return BigInt(await qeval(`BalanceOf("${address}")`, pkg));
+}

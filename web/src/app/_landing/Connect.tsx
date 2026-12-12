@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { SectionHead } from "./Window";
 
@@ -106,12 +107,12 @@ export function Connect() {
           <Snippet code={SKILL_LINE} />
         </div>
 
-        <p className="mt-8 text-sm leading-relaxed text-ink/70">
-          You get the URL when you create an agent in the dashboard.{" "}
-          <span className="rounded border border-ink px-1.5 py-0.5 text-xs font-semibold text-ink">
-            dashboard: Dec 14
-          </span>
-        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <p className="text-sm leading-relaxed text-ink/70">You get the URL when you create an agent in the dashboard.</p>
+          <Link href="/dashboard" className="btn bg-yellow text-ink">
+            Open the dashboard
+          </Link>
+        </div>
       </div>
     </section>
   );

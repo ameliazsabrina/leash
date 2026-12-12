@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { createMcpHandler, withMcpAuth } from "mcp-handler";
 import { verifyAgentToken, type AgentAuth } from "@/server/auth/bearer";
+import { origin, resourceMetadataPath } from "@/server/oauth/config";
 import { SERVER_INSTRUCTIONS } from "@/server/mcp/instructions";
 import { registerAgentTools } from "@/server/mcp/server";
 
@@ -18,9 +19,9 @@ async function handle(req: NextRequest, ctx: RouteContext<"/api/mcp/a/[agentId]"
     mcp,
     async (_r, token) => {
       auth = await verifyAgentToken(token, agentId);
-      return auth ? { token: token!, clientId: auth.clientId, scopes: auth.scopes } : undefined;
+      return auth ? { token: token!, clientId: auth.clientId, scopes: auth.scopes, expiresAt: auth.expiresAt } : undefined;
     },
-    { required: true },
+    { required: true, resourceUrl: origin(), resourceMetadataPath: resourceMetadataPath(agentId), requiredScopes: ["leash:read"] },
   )(req);
 }
 

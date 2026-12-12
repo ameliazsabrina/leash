@@ -28,16 +28,31 @@ export interface AgentAuth {
   agent: AgentDoc;
   scopes: Scope[];
   clientId: string;
+  expiresAt?: number;
 }
+
+const LAST_USED_EVERY_MS = 60_000;
 
 export async function verifyAgentToken(token: string | undefined, pathAgentId: string): Promise<AgentAuth | null> {
   if (!token || !ObjectId.isValid(pathAgentId)) return null;
-  const { oauthTokens, agents } = await collections();
+  const { oauthTokens, agents, oauthClients } = await collections();
   const doc = await oauthTokens.findOne({ tokenHash: hashToken(token) });
   if (!doc || doc.revokedAt || doc.kind === "refresh") return null;
   if (doc.expiresAt && doc.expiresAt.getTime() <= Date.now()) return null;
   if (!doc.agentId.equals(new ObjectId(pathAgentId))) return null;
   const agent = await agents.findOne({ _id: doc.agentId });
   if (!agent || agent.status === "revoked") return null;
-  return { agent, scopes: doc.scopes, clientId: doc.clientId };
+  if (doc.kind === "access") {
+    const grant = await oauthClients.findOne({ clientId: doc.clientId, agentId: doc.agentId });
+    if (!grant || grant.revokedAt || grant.ownerAddress !== agent.ownerAddress) return null;
+    if (!grant.lastUsedAt || Date.now() - grant.lastUsedAt.getTime() > LAST_USED_EVERY_MS) {
+      await oauthClients.updateOne({ _id: grant._id }, { $set: { lastUsedAt: new Date() } });
+    }
+  }
+  return {
+    agent,
+    scopes: doc.scopes,
+    clientId: doc.clientId,
+    expiresAt: doc.expiresAt ? Math.floor(doc.expiresAt.getTime() / 1000) : undefined,
+  };
 }

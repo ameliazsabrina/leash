@@ -1,12 +1,9 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { ObjectId } from "mongodb";
-import { GnoWallet } from "@gnolang/gno-js-client";
+import { createAgent } from "@/server/agents/create";
 import { issueBearerToken } from "@/server/auth/bearer";
 import { isGnoAddress } from "@/server/chain/address";
 import { findToken } from "@/server/chain/tokens";
-import { encryptKey } from "@/server/crypto/keys";
-import { collections } from "@/server/db/collections";
 import { env } from "@/server/env";
 
 const OUT = ".leash-agents.local.json";
@@ -28,24 +25,7 @@ async function main() {
     return t.key;
   });
 
-  const wallet = await GnoWallet.createRandom({ addressPrefix: "g" });
-  const agentAddress = await wallet.getAddress();
-  const privateKey = await wallet.getSigner().getPrivateKey();
-  const key = encryptKey(privateKey, agentAddress);
-  privateKey.fill(0);
-
-  const { agents } = await collections();
-  const agentId = new ObjectId();
-  await agents.insertOne({
-    _id: agentId,
-    ownerAddress: owner,
-    name: values.name!,
-    agentAddress,
-    key,
-    tokenKeys,
-    status: "created",
-    createdAt: new Date(),
-  });
+  const { agentId, agentAddress } = await createAgent(owner, values.name!, tokenKeys);
   const full = await issueBearerToken(agentId);
   const readOnly = await issueBearerToken(agentId, ["leash:read"]);
 

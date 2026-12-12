@@ -57,7 +57,60 @@ export interface ActivityDoc {
   updatedAt: Date;
 }
 
+export interface OwnerDoc {
+  _id: ObjectId;
+  address: string;
+  createdAt: Date;
+  lastSignInAt: Date;
+}
+
+export interface AuthNonceDoc {
+  _id: ObjectId;
+  nonce: string;
+  address: string;
+  message: string;
+  expiresAt: Date;
+}
+
+export interface OAuthClientMetadata {
+  client_name?: string;
+  client_uri?: string;
+  logo_uri?: string;
+  redirect_uris: string[];
+}
+
+export interface OAuthClientDoc {
+  _id: ObjectId;
+  clientId: string;
+  kind: "cimd" | "dcr";
+  metadata: OAuthClientMetadata;
+  agentId: ObjectId | null;
+  ownerAddress?: string;
+  scopes: Scope[];
+  approvedAt?: Date;
+  lastUsedAt?: Date;
+  revokedAt?: Date;
+  createdAt: Date;
+}
+
+export interface OAuthCodeDoc {
+  _id: ObjectId;
+  codeHash: string;
+  clientId: string;
+  agentId: ObjectId;
+  ownerAddress: string;
+  redirectUri: string;
+  codeChallenge: string;
+  resource: string;
+  scopes: Scope[];
+  expiresAt: Date;
+}
+
 export interface Collections {
+  owners: Collection<OwnerDoc>;
+  authNonces: Collection<AuthNonceDoc>;
+  oauthClients: Collection<OAuthClientDoc>;
+  oauthCodes: Collection<OAuthCodeDoc>;
   agents: Collection<AgentDoc>;
   oauthTokens: Collection<OAuthTokenDoc>;
   agentLocks: Collection<AgentLockDoc>;
@@ -69,6 +122,10 @@ const globalForIdx = globalThis as unknown as { leashIndexes?: Promise<void> };
 export async function collections(): Promise<Collections> {
   const d = await db();
   const c: Collections = {
+    owners: d.collection<OwnerDoc>("owners"),
+    authNonces: d.collection<AuthNonceDoc>("authNonces"),
+    oauthClients: d.collection<OAuthClientDoc>("oauthClients"),
+    oauthCodes: d.collection<OAuthCodeDoc>("oauthCodes"),
     agents: d.collection<AgentDoc>("agents"),
     oauthTokens: d.collection<OAuthTokenDoc>("oauthTokens"),
     agentLocks: d.collection<AgentLockDoc>("agentLocks"),
@@ -76,6 +133,14 @@ export async function collections(): Promise<Collections> {
   };
   globalForIdx.leashIndexes ??= (async () => {
     await Promise.all([
+      c.owners.createIndex({ address: 1 }, { unique: true }),
+      c.authNonces.createIndex({ nonce: 1 }, { unique: true }),
+      c.authNonces.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+      c.oauthClients.createIndex({ clientId: 1, agentId: 1 }, { unique: true }),
+      c.oauthClients.createIndex({ agentId: 1 }),
+      c.oauthCodes.createIndex({ codeHash: 1 }, { unique: true }),
+      c.oauthCodes.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+      c.oauthTokens.createIndex({ agentId: 1, clientId: 1 }),
       c.agents.createIndex({ agentAddress: 1 }, { unique: true }),
       c.agents.createIndex({ ownerAddress: 1 }),
       c.oauthTokens.createIndex({ tokenHash: 1 }, { unique: true }),
