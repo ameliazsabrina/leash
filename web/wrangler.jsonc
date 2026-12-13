@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Deploy only with an environment: `pnpm cf:deploy:staging` or `pnpm cf:deploy:production`.
+  // The top level is shared defaults; vars are NOT inherited, so each env repeats them.
+  "name": "leash-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": { "enabled": true }
+  },
+  // Secrets, set per env with `wrangler secret put <NAME> --env <env>`:
+  //   MONGODB_URI, AGENT_KEY_ENCRYPTION_KEY, SESSION_SECRET
+  "env": {
+    "staging": {
+      "name": "leash-web-staging",
+      "workers_dev": true,
+      "preview_urls": true,
+      // With a domain on Cloudflare, add:
+      // "routes": [{ "pattern": "staging.<your-domain>", "custom_domain": true }],
+      "vars": {
+        "APP_URL": "https://leash-web-staging.<your-subdomain>.workers.dev",
+        "GNO_CHAIN_ID": "onyx-1",
+        "GNO_RPC_URL": "https://onyx.rpc.onbloc.xyz",
+        "GNO_INDEXER_URL": "",
+        "LEASH_REALM_PATH": "gno.land/r/nym-leash001/leash/v2",
+        "MONGODB_DB": "leash_staging"
+      }
+    },
+    "production": {
+      "name": "leash-web",
+      "workers_dev": true,
+      "preview_urls": false,
+      // "routes": [{ "pattern": "<your-domain>", "custom_domain": true }],
+      "vars": {
+        "APP_URL": "https://leash-web.<your-subdomain>.workers.dev",
+        "GNO_CHAIN_ID": "onyx-1",
+        "GNO_RPC_URL": "https://onyx.rpc.onbloc.xyz",
+        "GNO_INDEXER_URL": "",
+        "LEASH_REALM_PATH": "gno.land/r/nym-leash001/leash/v2",
+        "MONGODB_DB": "leash"
+      }
+    }
+  }
+}

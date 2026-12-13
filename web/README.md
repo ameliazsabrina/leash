@@ -1,6 +1,6 @@
 # web
 
-One Next.js 16 app holding both halves of Leash's off-chain side. Full guide: [../docs/web.md](../docs/web.md).
+One Next.js 16 app holding both halves of Leash's off-chain side. Full guide: [../docs/web.md](../docs/web.md). Deploying to Cloudflare: [DEPLOY.md](DEPLOY.md).
 
 - **Frontend:** the owner dashboard (Adena wallet: deposit, create agent, set limit, revoke, activity) in `src/app`.
 - **Backend:** route handlers in `src/app/api/*` and server-only code in `src/server/*`: the MCP server, OAuth, agent key custody, chain client, MongoDB.

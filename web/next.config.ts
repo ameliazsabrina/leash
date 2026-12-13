@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
+  // Off for Cloudflare Workers: OpenNext 1.21 hangs on Cache Components pages (D-022, DEPLOY.md).
+  cacheComponents: false,
   async headers() {
     const noFrame = [
       { key: "X-Frame-Options", value: "DENY" },
@@ -10,8 +10,15 @@ const nextConfig: NextConfig = {
     ];
     return ["/oauth/:path*", "/sign-in", "/dashboard", "/agents/:path*", "/vault/:path*"].map((source) => ({ source, headers: noFrame }));
   },
-  partialPrefetching: true,
+  partialPrefetching: false,
   turbopack: {
+    // The MCP SDK picks its JSON Schema validator by export condition. Turbopack takes the
+    // "node" one (Ajv), which generates code with `new Function` and fails at load on
+    // Cloudflare Workers. Use the SDK's workerd shim (@cfworker/json-schema) everywhere,
+    // so dev, tests and the deployed Worker validate the same way.
+    resolveAlias: {
+      "@modelcontextprotocol/server/_shims": "./node_modules/@modelcontextprotocol/server/dist/shimsWorkerd.mjs",
+    },
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

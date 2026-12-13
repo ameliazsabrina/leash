@@ -17,7 +17,6 @@ import { McpSetup } from "./McpSetup";
 
 export const metadata: Metadata = { title: "Agent · Leash" };
 
-export const instant = false;
 
 export default async function AgentPage({ params }: PageProps<"/agents/[id]">) {
   const { id } = await params;

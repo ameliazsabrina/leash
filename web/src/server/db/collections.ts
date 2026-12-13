@@ -117,7 +117,9 @@ export interface Collections {
   activity: Collection<ActivityDoc>;
 }
 
-const globalForIdx = globalThis as unknown as { leashIndexes?: Promise<void> };
+// Indexes are created once per isolate. Only the outcome is kept across requests,
+// never the pending promise: on Workers its I/O belongs to the request that started it.
+let indexesReady = false;
 
 export async function collections(): Promise<Collections> {
   const d = await db();
@@ -131,26 +133,25 @@ export async function collections(): Promise<Collections> {
     agentLocks: d.collection<AgentLockDoc>("agentLocks"),
     activity: d.collection<ActivityDoc>("activity"),
   };
-  globalForIdx.leashIndexes ??= (async () => {
-    await Promise.all([
-      c.owners.createIndex({ address: 1 }, { unique: true }),
-      c.authNonces.createIndex({ nonce: 1 }, { unique: true }),
-      c.authNonces.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-      c.oauthClients.createIndex({ clientId: 1, agentId: 1 }, { unique: true }),
-      c.oauthClients.createIndex({ agentId: 1 }),
-      c.oauthCodes.createIndex({ codeHash: 1 }, { unique: true }),
-      c.oauthCodes.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-      c.oauthTokens.createIndex({ agentId: 1, clientId: 1 }),
-      c.agents.createIndex({ agentAddress: 1 }, { unique: true }),
-      c.agents.createIndex({ ownerAddress: 1 }),
-      c.oauthTokens.createIndex({ tokenHash: 1 }, { unique: true }),
-      c.oauthTokens.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-      c.agentLocks.createIndex({ agentId: 1 }, { unique: true }),
-      c.agentLocks.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-      c.activity.createIndex({ agentId: 1, createdAt: -1 }),
-      c.activity.createIndex({ agentId: 1, idempotencyKey: 1 }, { unique: true }),
-    ]);
-  })();
-  await globalForIdx.leashIndexes;
+  if (indexesReady) return c;
+  await Promise.all([
+    c.owners.createIndex({ address: 1 }, { unique: true }),
+    c.authNonces.createIndex({ nonce: 1 }, { unique: true }),
+    c.authNonces.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    c.oauthClients.createIndex({ clientId: 1, agentId: 1 }, { unique: true }),
+    c.oauthClients.createIndex({ agentId: 1 }),
+    c.oauthCodes.createIndex({ codeHash: 1 }, { unique: true }),
+    c.oauthCodes.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    c.oauthTokens.createIndex({ agentId: 1, clientId: 1 }),
+    c.agents.createIndex({ agentAddress: 1 }, { unique: true }),
+    c.agents.createIndex({ ownerAddress: 1 }),
+    c.oauthTokens.createIndex({ tokenHash: 1 }, { unique: true }),
+    c.oauthTokens.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    c.agentLocks.createIndex({ agentId: 1 }, { unique: true }),
+    c.agentLocks.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    c.activity.createIndex({ agentId: 1, createdAt: -1 }),
+    c.activity.createIndex({ agentId: 1, idempotencyKey: 1 }, { unique: true }),
+  ]);
+  indexesReady = true;
   return c;
 }

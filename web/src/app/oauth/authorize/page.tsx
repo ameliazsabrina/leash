@@ -13,7 +13,6 @@ import { ConsentScopes } from "./ConsentScopes";
 
 export const metadata: Metadata = { title: "Connect a client · Leash", robots: { index: false } };
 
-export const instant = false;
 
 const SCOPE_TEXT: Record<Scope, { title: string; body: string }> = {
   "leash:read": { title: "Read", body: "See this agent's budget, balances and payment history. Always included." },
