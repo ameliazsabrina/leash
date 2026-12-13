@@ -22,7 +22,7 @@
       // With a domain on Cloudflare, add:
       // "routes": [{ "pattern": "staging.<your-domain>", "custom_domain": true }],
       "vars": {
-        "APP_URL": "https://leash-web-staging.<your-subdomain>.workers.dev",
+        "APP_URL": "https://leash-web-staging.leash.workers.dev",
         "GNO_CHAIN_ID": "onyx-1",
         "GNO_RPC_URL": "https://onyx.rpc.onbloc.xyz",
         "GNO_INDEXER_URL": "",
@@ -36,7 +36,7 @@
       "preview_urls": false,
       // "routes": [{ "pattern": "<your-domain>", "custom_domain": true }],
       "vars": {
-        "APP_URL": "https://leash-web.<your-subdomain>.workers.dev",
+        "APP_URL": "https://leash-web.leash.workers.dev",
         "GNO_CHAIN_ID": "onyx-1",
         "GNO_RPC_URL": "https://onyx.rpc.onbloc.xyz",
         "GNO_INDEXER_URL": "",
