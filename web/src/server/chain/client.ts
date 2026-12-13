@@ -6,8 +6,41 @@ import { env } from "@/server/env";
 
 const globalForGno = globalThis as unknown as { leashGno?: Promise<GnoJSONRPCProvider> };
 
+export const RPC_TIMEOUT_MS = 15_000;
+
+// The message must contain "timeout": transfer.ts maps that to status "unknown", never "failed".
+export class RpcTimeoutError extends Error {}
+
+function withTimeout<T>(p: Promise<T>, what: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new RpcTimeoutError(`chain RPC timeout: ${what} took over ${RPC_TIMEOUT_MS / 1000}s`)), RPC_TIMEOUT_MS);
+  });
+  return Promise.race([p, limit]).finally(() => clearTimeout(timer));
+}
+
+// The gno client sets no request timeout, so one stalled RPC would hang a tool call forever.
+// Every async provider method, including those the wallet calls while signing, gets a limit.
+function timed(p: GnoJSONRPCProvider): GnoJSONRPCProvider {
+  return new Proxy(p, {
+    get(target, prop) {
+      const value = Reflect.get(target, prop, target);
+      if (typeof value !== "function") return value;
+      return (...args: unknown[]) => {
+        const out = value.apply(target, args);
+        return out instanceof Promise ? withTimeout(out, String(prop)) : out;
+      };
+    },
+  });
+}
+
 export function provider(): Promise<GnoJSONRPCProvider> {
-  globalForGno.leashGno ??= GnoJSONRPCProvider.create(env().GNO_RPC_URL);
+  globalForGno.leashGno ??= withTimeout(GnoJSONRPCProvider.create(env().GNO_RPC_URL), "connect")
+    .then(timed)
+    .catch((e) => {
+      globalForGno.leashGno = undefined;
+      throw e;
+    });
   return globalForGno.leashGno;
 }
 
