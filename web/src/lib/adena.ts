@@ -68,15 +68,31 @@ function ok<D>(r: AdenaResponse<D>, what: string): D {
     throw new AdenaError(`You rejected the ${what} in Adena.`);
   }
   if (r.type === "WALLET_LOCKED") throw new AdenaError("Adena is locked. Unlock it and try again.");
+  // Adena checks its network's RPC before connecting, switching or signing, and reports a failed check this way.
+  if (r.type === "NETWORK_TIMEOUT") {
+    throw new AdenaError(
+      `Adena couldn't reach the ${chainId} network: its RPC didn't answer a health check. Wait a few seconds and try again. If it keeps failing, change the RPC for ${chainId} in Adena's network settings.`,
+    );
+  }
   throw new AdenaError(r.message || `Adena couldn't complete the ${what}.`);
 }
 
 export async function connect(): Promise<string> {
   const w = wallet();
-  await w.AddEstablish("Leash");
+  const est = await w.AddEstablish("Leash");
+  if (est.status !== "success" && est.type !== "ALREADY_CONNECTED") {
+    if (est.type === "CONNECTION_REJECTED" || est.code === 4000) {
+      throw new AdenaError("You declined the connection in Adena. Click Connect Adena again and approve it.");
+    }
+    ok(est, "connection");
+  }
   let acct = ok(await w.GetAccount(), "connection");
   if (acct.chainId !== chainId && w.SwitchNetwork) {
-    await w.SwitchNetwork(chainId);
+    const sw = await w.SwitchNetwork(chainId);
+    if (sw.type === "UNADDED_NETWORK") {
+      throw new AdenaError(`Adena doesn't have the ${chainId} network. Add it in Adena's network settings and try again.`);
+    }
+    ok(sw, "network switch");
     acct = ok(await w.GetAccount(), "connection");
   }
   if (acct.chainId !== chainId) {
