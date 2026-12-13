@@ -26,9 +26,11 @@ pages render under `pnpm cf:preview`.
 3. **GitHub environments** (Settings → Environments): create `preview`, `staging` and
    `production`. On `production` add required reviewers. On `staging` and `production` add the
    variable `APP_URL` (the deployed URL, used for the smoke test and the environment link).
-4. **wrangler.jsonc:** replace `<your-subdomain>` in both `APP_URL` vars with your workers.dev
-   subdomain (dashboard → Workers & Pages → your subdomain), or uncomment `routes` and use your
-   domain. `APP_URL` must be the real public URL: OAuth metadata and redirects are built from it.
+4. **wrangler.jsonc:** the Workers use the account's workers.dev subdomain `leash`:
+   staging is `https://leash-web-staging.leash.workers.dev`, production is
+   `https://leash-web.leash.workers.dev`. `APP_URL` must be the real public URL, because OAuth
+   metadata and redirects are built from it. Changing it (new subdomain or a custom domain via
+   `routes`) disconnects every MCP client, so they must reconnect.
 5. **Worker secrets** (once per environment, from your machine):
    ```bash
    cd web
