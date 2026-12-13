@@ -8,6 +8,7 @@ import { currentOwner } from "@/server/auth/session";
 import type { Scope } from "@/server/db/collections";
 import { allowancesOf } from "@/server/dashboard/agents";
 import { checkAuthorize, readAuthorizeParams } from "@/server/oauth/flow";
+import { ApproveButton } from "./ApproveButton";
 import { ConsentScopes } from "./ConsentScopes";
 
 export const metadata: Metadata = { title: "Connect a client · Leash", robots: { index: false } };
@@ -118,9 +119,7 @@ export default async function AuthorizePage({ searchParams }: PageProps<"/oauth/
             <input key={k} type="hidden" name={k.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)} value={v} />
           ))}
           <div className="flex flex-wrap gap-3">
-            <Button type="submit" name="decision" value="approve">
-              Approve
-            </Button>
+            <ApproveButton agentHref={`/agents/${String(agent._id)}`} />
             <Button type="submit" name="decision" value="deny" variant="outline">
               Deny
             </Button>
