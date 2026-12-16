@@ -27,8 +27,8 @@ pages render under `pnpm cf:preview`.
    `production`. On `production` add required reviewers. On `staging` and `production` add the
    variable `APP_URL` (the deployed URL, used for the smoke test and the environment link).
 4. **wrangler.jsonc:** the Workers use the account's workers.dev subdomain `leash-app`:
-   staging is `https://leash-web-staging.leash-app.workers.dev`, production is
-   `https://leash-web.leash-app.workers.dev`. `APP_URL` must be the real public URL, because OAuth
+   staging is `https://leash-web-staging.leash-app.workers.dev`. Production is
+   `https://gnoleash.pages.dev`, in front of `https://leash-web.leash-app.workers.dev` (see below). `APP_URL` must be the real public URL, because OAuth
    metadata and redirects are built from it. Changing it (new subdomain or a custom domain via
    `routes`) disconnects every MCP client, so they must reconnect.
    The subdomain must be registered (Workers & Pages → Account details) before the first deploy,
@@ -47,6 +47,17 @@ pages render under `pnpm cf:preview`.
 6. **MongoDB Atlas:** a separate database (better, a separate project) per environment, matching
    `MONGODB_DB` in wrangler.jsonc. Workers has no fixed egress IPs, so the Atlas access list must
    allow `0.0.0.0/0`; use a database user scoped to that one database with a long password.
+
+## Production domain
+
+Production is served at `https://gnoleash.pages.dev` by a small Cloudflare Pages project (`gnoleash`).
+Its [worker](shortlink/public/_worker.js) passes every request to the `leash-web` Worker through a
+service binding. `APP_URL` is the short domain, so sign-in and MCP only work there, not on the
+`workers.dev` URL. CI doesn't deploy this project. After changing it, run:
+
+```bash
+cd web/shortlink && npx wrangler pages deploy --branch main
+```
 
 ## How the app differs on Workers
 

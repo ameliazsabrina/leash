@@ -19,7 +19,7 @@ import { SectionHead } from "./Window";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 // Snippets show the origin the visitor is on; the prerendered HTML falls back to production.
-const PRODUCTION_ORIGIN = "https://leash-web.leash-app.workers.dev";
+const PRODUCTION_ORIGIN = "https://gnoleash.pages.dev";
 const subscribe = () => () => {};
 const getOrigin = () => window.location.origin;
 const getServerOrigin = () => PRODUCTION_ORIGIN;

@@ -36,7 +36,7 @@
       "preview_urls": false,
       // "routes": [{ "pattern": "<your-domain>", "custom_domain": true }],
       "vars": {
-        "APP_URL": "https://leash-web.leash-app.workers.dev",
+        "APP_URL": "https://gnoleash.pages.dev",
         "GNO_CHAIN_ID": "onyx-1",
         "GNO_RPC_URL": "https://onyx.rpc.onbloc.xyz",
         "GNO_INDEXER_URL": "",
