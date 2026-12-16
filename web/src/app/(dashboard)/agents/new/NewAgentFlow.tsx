@@ -48,7 +48,7 @@ export function NewAgentFlow({ owner }: { owner: string }) {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-8">
+    <div className="flex flex-col gap-8">
       <Window title={<StepHead n={1} title="Name it" done={!!created} />}>
         <form onSubmit={create} className="flex flex-col gap-4 p-5">
           <Field data-invalid={!!error || undefined}>

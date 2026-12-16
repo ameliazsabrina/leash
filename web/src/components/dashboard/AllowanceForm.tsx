@@ -86,7 +86,7 @@ export function AllowanceForm({
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-6">
       <FieldGroup>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 @xl/field-group:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="al-token">Token</FieldLabel>
             <Choice id="al-token" options={TOKEN_OPTIONS} value={draft.tokenKey} onChange={set("tokenKey")} disabled={lockToken} />
@@ -102,18 +102,18 @@ export function AllowanceForm({
                 onChange={(e) => set("perPeriod")(e.target.value)}
                 aria-invalid={!!show("perPeriod") || undefined}
               />
-              <div className="w-44 shrink-0">
+              <div className="w-32 shrink-0">
                 <Choice id="al-period" options={periods} value={draft.periodSec} onChange={set("periodSec")} />
               </div>
             </div>
             <FieldError>{show("perPeriod")}</FieldError>
           </Field>
         </div>
-        <FieldDescription>
+        <FieldDescription className="max-w-prose">
           The period is a fixed window that starts when you first set the allowance, not a rolling one. An agent that spends
           the full limit just before a window ends can spend it again just after, so up to 2× the limit across one boundary.
         </FieldDescription>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 @xl/field-group:grid-cols-2">
           <Field data-invalid={!!show("perTxCap") || undefined}>
             <FieldLabel htmlFor="al-cap">Most per payment ({symbol})</FieldLabel>
             <Input

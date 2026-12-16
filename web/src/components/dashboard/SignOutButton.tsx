@@ -12,7 +12,7 @@ export function SignOutButton() {
         router.replace("/sign-in");
         router.refresh();
       }}
-      className="flex min-h-11 items-center px-2 text-[0.8125rem] text-paper/75 hover:text-paper"
+      className="flex min-h-11 items-center whitespace-nowrap text-[0.8125rem] text-paper/75 hover:text-paper sm:px-2"
     >
       Sign out
     </button>
