@@ -11,7 +11,6 @@
 
 @theme inline {
   --font-mono: var(--font-geist-mono);
-  --font-pixel: var(--font-geist-pixel-line);
   --font-heading: var(--font-geist-mono);
   --font-sans: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -197,7 +196,34 @@ body {
   }
 }
 
+/* Hero payments drop into the realm once on load, then their result stamps on. */
+.hero-drop {
+  animation: hero-drop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-stamp {
+  display: block;
+  transform-origin: left center;
+  animation: hero-stamp 200ms steps(2, end) both;
+}
+
+@keyframes hero-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-3rem);
+  }
+}
+
+@keyframes hero-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-drop,
+  .hero-stamp,
   .row-in,
   .crt .crt-grain {
     animation: none;

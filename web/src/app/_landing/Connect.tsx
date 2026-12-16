@@ -1,36 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { SectionHead } from "./Window";
 
-const MCP_URL = "https://<host>/api/mcp/a/<agentId>";
+// Snippets show the origin the visitor is on; the prerendered HTML falls back to production.
+const PRODUCTION_ORIGIN = "https://leash-web.leash-app.workers.dev";
+const subscribe = () => () => {};
+const getOrigin = () => window.location.origin;
+const getServerOrigin = () => PRODUCTION_ORIGIN;
 
-const CLIENTS = [
+const clientsFor = (url: string) => [
   {
     name: "Claude Code",
     where: "In a terminal",
-    code: `claude mcp add --transport http leash ${MCP_URL}`,
+    code: `claude mcp add --transport http leash ${url}`,
   },
   {
     name: "Claude app",
     where: "Settings → Connectors → Add custom connector, then paste",
-    code: MCP_URL,
+    code: url,
   },
   {
     name: "Cursor",
     where: "~/.cursor/mcp.json",
-    code: `{\n  "mcpServers": {\n    "leash": {\n      "url": "${MCP_URL}"\n    }\n  }\n}`,
+    code: `{\n  "mcpServers": {\n    "leash": {\n      "url": "${url}"\n    }\n  }\n}`,
   },
   {
     name: "Codex",
     where: "~/.codex/config.toml",
-    code: `[mcp_servers.leash]\nurl = "${MCP_URL}"`,
+    code: `[mcp_servers.leash]\nurl = "${url}"`,
   },
   {
     name: "Other",
     where: "Clients that only speak stdio",
-    code: `npx mcp-remote ${MCP_URL}`,
+    code: `npx mcp-remote ${url}`,
   },
 ];
 
@@ -40,19 +44,19 @@ const STEPS = [
   "Ask the agent to pay. A refusal comes back with the realm's error code.",
 ];
 
-const SKILL_LINE = "Read https://<host>/SKILL.md and connect to Leash.";
-
 export function Connect() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const base = useId();
-  const client = CLIENTS[active];
+  const origin = useSyncExternalStore(subscribe, getOrigin, getServerOrigin);
+  const clients = clientsFor(`${origin}/api/mcp/a/YOUR_AGENT_ID`);
+  const client = clients[active];
 
   const onKey = (e: KeyboardEvent) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = (active + step + CLIENTS.length) % CLIENTS.length;
+    const next = (active + step + clients.length) % clients.length;
     setActive(next);
     tabs.current[next]?.focus();
   };
@@ -60,7 +64,7 @@ export function Connect() {
   return (
     <section id="connect" className="scroll-mt-14">
       <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8 md:py-24">
-        <SectionHead eyebrow="connect" title="Paste" mark="one URL." />
+        <SectionHead title="Paste" mark="one URL." />
 
         <ol className="mt-12 grid gap-5 md:grid-cols-3">
           {STEPS.map((step, i) => (
@@ -76,7 +80,7 @@ export function Connect() {
         <div className="card mt-10 overflow-hidden">
           <div className="flex flex-wrap items-stretch justify-between border-b-[1.5px] border-ink">
             <div role="tablist" aria-label="MCP clients" onKeyDown={onKey} className="flex overflow-x-auto">
-              {CLIENTS.map((c, i) => (
+              {clients.map((c, i) => (
                 <button
                   key={c.name}
                   ref={(el) => {
@@ -89,7 +93,7 @@ export function Connect() {
                   aria-controls={`${base}-panel`}
                   tabIndex={i === active ? 0 : -1}
                   onClick={() => setActive(i)}
-                  className="label min-h-11 shrink-0 border-r-[1.5px] border-ink px-4 uppercase transition-colors duration-150 hover:bg-paper aria-selected:bg-yellow"
+                  className="label min-h-11 shrink-0 border-r-[1.5px] border-ink px-4 transition-colors duration-150 hover:bg-paper aria-selected:bg-yellow"
                 >
                   {c.name}
                 </button>
@@ -102,12 +106,12 @@ export function Connect() {
           </div>
         </div>
 
-        <p className="mt-10 text-sm">Or paste this into a chat with any agent:</p>
+        <p className="mt-10 text-center text-sm">Or paste this into a chat with any agent:</p>
         <div className="card mt-3 overflow-hidden">
-          <Snippet code={SKILL_LINE} />
+          <Snippet code={`Read ${origin}/SKILL.md and connect to Leash.`} />
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-center">
           <p className="text-sm leading-relaxed text-ink/70">You get the URL when you create an agent in the dashboard.</p>
           <Link href="/dashboard" className="btn bg-yellow text-ink">
             Open the dashboard

@@ -22,7 +22,7 @@ export function HowItWorks() {
   return (
     <section id="how" className="on-dark scroll-mt-14">
       <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8 md:py-24">
-        <SectionHead dark eyebrow="how it works" title="Every payment runs" mark="inside the limit you set." />
+        <SectionHead dark title="Every payment runs" mark="inside the limit you set." />
 
         <div className="card mt-12">
           <div className="label flex flex-wrap items-center justify-between gap-3 border-b-[1.5px] border-ink px-4 py-2.5">

@@ -12,7 +12,6 @@ export function Pricing() {
     <section id="pricing" className="scroll-mt-14">
       <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8 md:py-24">
         <SectionHead
-          eyebrow="pricing"
           title="We charge for the hosted service."
           mark="The realm stays free."
           lead="Only confirmed transfers count. A refusal is the product working, so refusals, dry runs and reads are free."
@@ -30,7 +29,7 @@ export function Pricing() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-ink/70">
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ink/70">
           Prices are in USD and settled in GNOT. Each agent pays its own network gas in GNOT, and we
           add no markup. Billing starts after mainnet transfers unlock.
         </p>

@@ -39,26 +39,23 @@ export function Status({ code }: { code: string }) {
   );
 }
 
-/** Eyebrow, heading with a highlighted tail, and an optional lead paragraph. */
+/** Centered heading with a highlighted tail, and an optional lead paragraph. */
 export function SectionHead({
   id,
-  eyebrow,
   title,
   mark,
   lead,
   dark = false,
 }: {
   id?: string;
-  eyebrow: string;
   title: string;
   mark: string;
   lead?: ReactNode;
   dark?: boolean;
 }) {
   return (
-    <div className="max-w-2xl">
-      <p className={`text-[0.8125rem] ${dark ? "text-paper/60" : "text-ink/60"}`}># {eyebrow}</p>
-      <h2 id={id} className="title mt-3">
+    <div className="mx-auto max-w-2xl text-center">
+      <h2 id={id} className="title">
         {title}{" "}
         <span
           className={`box-decoration-clone px-[0.22em] ${dark ? "bg-yellow text-ink" : "bg-ink text-paper"}`}

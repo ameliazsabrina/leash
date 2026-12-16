@@ -1,9 +1,8 @@
 import { SectionHead } from "./Window";
 
-// Switch the first tag to "live on testnet" once M3 is deployed on Onyx.
 const ITEMS = [
   {
-    tag: "deploying",
+    tag: "live on testnet",
     title: "Payments within limits",
     body: "Agents pay in GNOT and lshUSD, our test dollar, inside the allowance you set.",
   },
@@ -26,10 +25,9 @@ export function Roadmap() {
         <SectionHead
           dark
           id="roadmap"
-          eyebrow="roadmap"
           title="What works, and"
           mark="what comes next."
-          lead="Payments within limits ship first. The rest builds on the same realm and the same MCP URL."
+          lead="Payments within limits are live on testnet. The rest builds on the same realm and the same MCP URL."
         />
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {ITEMS.map((it, i) => (

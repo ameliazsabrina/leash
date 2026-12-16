@@ -84,7 +84,6 @@ export function ControlDemo({ realm }: { realm: string }) {
     <section id="control" className="scroll-mt-14">
       <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8 md:py-24">
         <SectionHead
-          eyebrow="control"
           title="You decide what"
           mark="each agent can spend."
           lead="Try it. The agent below, shopper, tries a payment every two seconds. Change its allowance and watch which payments the realm lets through."
@@ -221,7 +220,7 @@ export function ControlDemo({ realm }: { realm: string }) {
           </Window>
         </div>
 
-        <div className="mt-6 max-w-3xl text-sm leading-relaxed">
+        <div className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed">
           <p>
             Simulated in your browser. The same checks run in{" "}
             <code className="font-semibold">{realm}</code>, in this order: allowance, recipient,
@@ -231,7 +230,7 @@ export function ControlDemo({ realm }: { realm: string }) {
             <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
               About the daily window
             </summary>
-            <p className="max-w-2xl">
+            <p className="mx-auto max-w-2xl">
               The realm counts spending in fixed windows, one per period. An agent that spends its
               full limit just before a window ends can spend it again just after, so it can move up
               to twice the limit across that boundary. A rolling window is on the roadmap.

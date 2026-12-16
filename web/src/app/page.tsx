@@ -14,7 +14,8 @@ import { Why } from "./_landing/Why";
 
 export default function Home() {
   return (
-    <>
+    // Geist Mono sets every glyph at one width; pull the landing text together.
+    <div className="contents tracking-[-0.03em]">
       <Nav signIn={links.signIn} />
       <main className="flex-1">
         <Hero realmPath={realmWebPath} />
@@ -32,6 +33,6 @@ export default function Home() {
       />
       <SmoothScroll />
       <Crt />
-    </>
+    </div>
   );
 }

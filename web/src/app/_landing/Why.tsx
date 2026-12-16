@@ -32,13 +32,12 @@ export function Why() {
   return (
     <section id="why" aria-labelledby="why-title" className="scroll-mt-14">
       <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8 md:py-24">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <SectionHead id="why-title" eyebrow="why" title="A limit our server" mark="can't lift." />
-          <p className="max-w-md text-sm leading-relaxed text-ink/75 md:text-base">
-            Leash puts the limit in the realm, not on our server. Our server signs for your agents, and
-            the realm still checks every payment it sends.
-          </p>
-        </div>
+        <SectionHead
+          id="why-title"
+          title="A limit our server"
+          mark="can't lift."
+          lead="Leash puts the limit in the realm, not on our server. Our server signs for your agents, and the realm still checks every payment it sends."
+        />
 
         <div className="card mt-12 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left text-sm">
