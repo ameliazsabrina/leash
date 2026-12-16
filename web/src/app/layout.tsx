@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
-import { GeistPixelLine } from "geist/font/pixel/line";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 const title = "Leash: spending limits for AI agents on Gno.land";
@@ -18,9 +18,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${GeistMono.variable} ${GeistPixelLine.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-paper font-mono text-ink">{children}</body>
+      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">{children}</body>
     </html>
   );
 }

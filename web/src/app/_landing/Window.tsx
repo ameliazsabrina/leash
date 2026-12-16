@@ -39,26 +39,26 @@ export function Status({ code }: { code: string }) {
   );
 }
 
-/** Eyebrow, heading with a highlighted tail, and an optional lead paragraph. */
+/** Centered heading with a highlighted tail, and an optional lead paragraph. */
 export function SectionHead({
   id,
-  eyebrow,
   title,
   mark,
   lead,
   dark = false,
+  compact = false,
 }: {
   id?: string;
-  eyebrow: string;
   title: string;
   mark: string;
   lead?: ReactNode;
   dark?: boolean;
+  /** Keeps the title on one line from lg up, for sections that must fit one screen. */
+  compact?: boolean;
 }) {
   return (
-    <div className="max-w-2xl">
-      <p className={`text-[0.8125rem] ${dark ? "text-paper/60" : "text-ink/60"}`}># {eyebrow}</p>
-      <h2 id={id} className="title mt-3">
+    <div className={`mx-auto max-w-2xl text-center ${compact ? "lg:max-w-4xl" : ""}`}>
+      <h2 id={id} className="title">
         {title}{" "}
         <span
           className={`box-decoration-clone px-[0.22em] ${dark ? "bg-yellow text-ink" : "bg-ink text-paper"}`}
@@ -66,7 +66,9 @@ export function SectionHead({
           {mark}
         </span>
       </h2>
-      {lead && <p className="mt-6 text-sm leading-relaxed md:text-base">{lead}</p>}
+      {lead && (
+        <p className={`mx-auto max-w-2xl text-sm leading-relaxed md:text-base ${compact ? "mt-4" : "mt-6"}`}>{lead}</p>
+      )}
     </div>
   );
 }

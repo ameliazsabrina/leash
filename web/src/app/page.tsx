@@ -1,4 +1,4 @@
-import { links, realmWebPath } from "@/lib/links";
+import { links } from "@/lib/links";
 import { Connect } from "./_landing/Connect";
 import { ControlDemo } from "./_landing/ControlDemo";
 import { Crt } from "./_landing/Crt";
@@ -7,8 +7,6 @@ import { Hero } from "./_landing/Hero";
 import { HowItWorks } from "./_landing/HowItWorks";
 import { Nav } from "./_landing/Nav";
 import { Pricing } from "./_landing/Pricing";
-import { ReadIt } from "./_landing/ReadIt";
-import { Roadmap } from "./_landing/Roadmap";
 import { SmoothScroll } from "./_landing/SmoothScroll";
 import { Why } from "./_landing/Why";
 
@@ -17,13 +15,11 @@ export default function Home() {
     <>
       <Nav signIn={links.signIn} />
       <main className="flex-1">
-        <Hero realmPath={realmWebPath} />
+        <Hero />
         <Why />
         <HowItWorks />
-        <ControlDemo realm={realmWebPath} />
-        <ReadIt realmPath={realmWebPath} />
+        <ControlDemo />
         <Connect />
-        <Roadmap />
         <Pricing />
       </main>
       <Footer

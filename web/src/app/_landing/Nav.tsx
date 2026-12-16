@@ -30,8 +30,11 @@ export function Nav({ signIn }: { signIn: string }) {
             </li>
           ))}
         </ul>
-        <a href={signIn} className="btn bg-yellow text-xs text-ink">
-          Sign in
+        <a
+          href={signIn}
+          className="btn bg-yellow text-sm text-ink font-semibold"
+        >
+          Sign In
         </a>
       </nav>
     </header>
