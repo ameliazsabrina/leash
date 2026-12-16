@@ -2,6 +2,8 @@ import { sha256 } from "@cosmjs/crypto";
 import { toBech32, toUtf8 } from "@cosmjs/encoding";
 
 export const chainId = process.env.NEXT_PUBLIC_GNO_CHAIN_ID || "onyx-1";
+/** What a sign-in signature is for. Adena signs it with the page's origin, and the server requires this exact value. */
+export const SIGN_IN_PURPOSE = "auth/SignIn";
 export const realmPath = process.env.NEXT_PUBLIC_LEASH_REALM_PATH || "gno.land/r/nym-leash001/leash/v2";
 export const gnowebBase = (process.env.NEXT_PUBLIC_GNOWEB_URL || "https://onyx.testnets.gno.land").trim().replace(/\/+$/, "");
 

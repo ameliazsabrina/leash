@@ -3,6 +3,7 @@ import { GnoWallet } from "@gnolang/gno-js-client";
 import { Secp256k1, sha256 } from "@cosmjs/crypto";
 import { serializeSignDoc } from "@cosmjs/amino";
 import { toBase64 } from "@cosmjs/encoding";
+import { SIGN_IN_PURPOSE } from "@/lib/chain";
 import { arbitrarySignDoc } from "@/server/auth/adena-sig";
 
 const BASE = process.env.APP_URL ?? "http://localhost:3000";
@@ -20,7 +21,13 @@ async function login(): Promise<string> {
   const pub = Secp256k1.compressPubkey((await Secp256k1.makeKeypair(priv)).pubkey);
   const H = { "Content-Type": "application/json", Origin: BASE };
   const n = await (await fetch(`${BASE}/api/auth/nonce`, { method: "POST", headers: H, body: JSON.stringify({ address }) })).json();
-  const doc = arbitrarySignDoc(process.env.GNO_CHAIN_ID ?? "onyx-1", address, n.message);
+  const doc = arbitrarySignDoc({
+    chainId: process.env.GNO_CHAIN_ID ?? "onyx-1",
+    signer: address,
+    data: n.message,
+    origin: new URL(BASE).origin,
+    purpose: SIGN_IN_PURPOSE,
+  });
   const sig = await Secp256k1.createSignature(sha256(serializeSignDoc(doc)), priv);
   const proof = { signed: doc, signature: { pubKey: { typeUrl: "/tm.PubKeySecp256k1", value: toBase64(pub) }, signature: toBase64(sig.toFixedLength().slice(0, 64)) } };
   const r = await fetch(`${BASE}/api/auth/verify`, { method: "POST", headers: H, body: JSON.stringify({ address, nonce: n.nonce, proof }) });
