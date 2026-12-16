@@ -1,6 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { ObjectId } from "mongodb";
+import { SIGN_IN_PURPOSE } from "@/lib/chain";
 import { verifyArbitrary, type ArbitraryProof } from "@/server/auth/adena-sig";
 import { isGnoAddress } from "@/server/chain/address";
 import { collections } from "@/server/db/collections";
@@ -46,7 +47,13 @@ export async function consumeNonce(address: string, nonce: string, proof: Arbitr
   const { authNonces, owners } = await collections();
   const doc = await authNonces.findOneAndDelete({ nonce, address, expiresAt: { $gt: new Date() } });
   if (!doc) return false;
-  const ok = await verifyArbitrary(proof, { signer: address, chainId: env().GNO_CHAIN_ID, data: doc.message });
+  const ok = await verifyArbitrary(proof, {
+    signer: address,
+    chainId: env().GNO_CHAIN_ID,
+    data: doc.message,
+    origin: new URL(env().APP_URL).origin,
+    purpose: SIGN_IN_PURPOSE,
+  });
   if (!ok) return false;
   const now = new Date();
   await owners.updateOne(

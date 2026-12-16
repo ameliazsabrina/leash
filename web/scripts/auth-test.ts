@@ -2,6 +2,7 @@ import { GnoWallet } from "@gnolang/gno-js-client";
 import { Secp256k1, sha256 } from "@cosmjs/crypto";
 import { serializeSignDoc } from "@cosmjs/amino";
 import { toBase64 } from "@cosmjs/encoding";
+import { SIGN_IN_PURPOSE } from "@/lib/chain";
 import { arbitrarySignDoc } from "@/server/auth/adena-sig";
 
 const BASE = "http://localhost:3000";
@@ -16,8 +17,8 @@ async function main() {
   const address = await w.getAddress();
   const priv = await w.getSigner().getPrivateKey();
   const pub = Secp256k1.compressPubkey((await Secp256k1.makeKeypair(priv)).pubkey);
-  const sign = async (data: string, chain = "onyx-1") => {
-    const doc = arbitrarySignDoc(chain, address, data);
+  const sign = async (data: string, { chain = "onyx-1", origin = BASE, purpose = SIGN_IN_PURPOSE } = {}) => {
+    const doc = arbitrarySignDoc({ chainId: chain, signer: address, data, origin, purpose });
     const sig = await Secp256k1.createSignature(sha256(serializeSignDoc(doc)), priv);
     return { signed: doc, signature: { pubKey: { typeUrl: "/tm.PubKeySecp256k1", value: toBase64(pub) }, signature: toBase64(sig.toFixedLength().slice(0, 64)) } };
   };
@@ -27,11 +28,16 @@ async function main() {
   check("nonce: bad address 400", (await post("/api/auth/nonce", { address: "g1nope" })).status === 400);
 
   const n1 = await (await post("/api/auth/nonce", { address })).json();
-  check("verify: wrong chain 401", (await post("/api/auth/verify", { address, nonce: n1.nonce, proof: await sign(n1.message, "gnoland1") })).status === 401);
+  check("verify: wrong chain 401", (await post("/api/auth/verify", { address, nonce: n1.nonce, proof: await sign(n1.message, { chain: "gnoland1" }) })).status === 401);
   check("verify: nonce burned after a failure", (await post("/api/auth/verify", { address, nonce: n1.nonce, proof: await sign(n1.message) })).status === 401);
 
   const n2 = await (await post("/api/auth/nonce", { address })).json();
   check("verify: tampered message 401", (await post("/api/auth/verify", { address, nonce: n2.nonce, proof: await sign(n2.message + " ") })).status === 401);
+
+  const n4 = await (await post("/api/auth/nonce", { address })).json();
+  check("verify: other site's origin 401", (await post("/api/auth/verify", { address, nonce: n4.nonce, proof: await sign(n4.message, { origin: "https://evil.example" }) })).status === 401);
+  const n5 = await (await post("/api/auth/nonce", { address })).json();
+  check("verify: other purpose 401", (await post("/api/auth/verify", { address, nonce: n5.nonce, proof: await sign(n5.message, { purpose: "auth/Other" }) })).status === 401);
 
   const n3 = await (await post("/api/auth/nonce", { address })).json();
   const proof = await sign(n3.message);

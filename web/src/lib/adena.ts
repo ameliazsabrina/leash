@@ -1,6 +1,6 @@
 "use client";
 
-import { chainId, realmAddress, realmPath } from "@/lib/chain";
+import { chainId, realmAddress, realmPath, SIGN_IN_PURPOSE } from "@/lib/chain";
 
 interface AdenaResponse<D> {
   code: number;
@@ -36,7 +36,7 @@ interface AdenaWallet {
   AddEstablish(name: string): Promise<AdenaResponse<unknown>>;
   GetAccount(): Promise<AdenaResponse<Account>>;
   SwitchNetwork?(chainId: string): Promise<AdenaResponse<unknown>>;
-  SignArbitrary?(p: { signer: string; data: string }): Promise<AdenaResponse<ArbitraryProof>>;
+  SignArbitrary?(p: { signer: string; data: string; purpose: string }): Promise<AdenaResponse<ArbitraryProof>>;
   DoContract(p: { messages: Message[]; gasFee: number; gasWanted: number; memo?: string }): Promise<AdenaResponse<TxResult>>;
 }
 
@@ -74,6 +74,11 @@ function ok<D>(r: AdenaResponse<D>, what: string): D {
       `Adena couldn't reach the ${chainId} network: its RPC didn't answer a health check. Wait a few seconds and try again. If it keeps failing, change the RPC for ${chainId} in Adena's network settings.`,
     );
   }
+  // INVALID_FORMAT's message is generic; the reason, when Adena gives one, is in data.error.
+  const reason = (r.data as { error?: unknown } | null | undefined)?.error;
+  if (r.type === "INVALID_FORMAT" && typeof reason === "string" && reason) {
+    throw new AdenaError(`Adena refused the ${what}: ${reason}.`);
+  }
   throw new AdenaError(r.message || `Adena couldn't complete the ${what}.`);
 }
 
@@ -108,7 +113,13 @@ export async function account(): Promise<Account> {
 export async function signArbitrary(signer: string, data: string): Promise<ArbitraryProof> {
   const w = wallet();
   if (!w.SignArbitrary) throw new AdenaError("This Adena version can't sign messages. Update Adena and try again.");
-  return ok(await w.SignArbitrary({ signer, data }), "sign-in");
+  const proof = ok(await w.SignArbitrary({ signer, data, purpose: SIGN_IN_PURPOSE }), "sign-in");
+  // Older versions ignore purpose and sign a document without an origin, which the server refuses.
+  const signed = proof.signed as { msgs?: { value?: { origin?: unknown } }[] } | null | undefined;
+  if (signed?.msgs?.[0]?.value?.origin === undefined) {
+    throw new AdenaError("This Adena version signs in an older format. Update Adena and try again.");
+  }
+  return proof;
 }
 
 function txOk(data: TxResult): string {

@@ -1,7 +1,7 @@
 import "server-only";
 import { encodeSecp256k1Pubkey, pubkeyToAddress, serializeSignDoc, type StdSignDoc } from "@cosmjs/amino";
 import { Secp256k1, Secp256k1Signature, sha256 } from "@cosmjs/crypto";
-import { fromBase64, toBase64, toUtf8 } from "@cosmjs/encoding";
+import { fromBase64 } from "@cosmjs/encoding";
 
 const MSG_TYPE = "sign/MsgSignData";
 const PUBKEY_TYPE = "/tm.PubKeySecp256k1";
@@ -12,13 +12,23 @@ export interface ArbitraryProof {
   signature: { pubKey: { typeUrl: string; value: string }; signature: string };
 }
 
-export function arbitrarySignDoc(chainId: string, signer: string, data: string): StdSignDoc {
+export interface ArbitraryContent {
+  chainId: string;
+  signer: string;
+  data: string;
+  /** The site the proof is for, as Adena saw it: scheme://host[:port]. */
+  origin: string;
+  purpose: string;
+}
+
+/** Adena's sign-data document (tm2 std.SignDataPayload): ADR-036 with plain-text data, plus origin and purpose. */
+export function arbitrarySignDoc({ chainId, signer, data, origin, purpose }: ArbitraryContent): StdSignDoc {
   return {
     chain_id: chainId,
     account_number: "0",
     sequence: "0",
     fee: { amount: [], gas: "0" },
-    msgs: [{ type: MSG_TYPE, value: { signer, data: toBase64(toUtf8(data)) } }],
+    msgs: [{ type: MSG_TYPE, value: { signer, data, origin, purpose } }],
     memo: "",
   };
 }
@@ -31,10 +41,7 @@ function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
   return a.length === b.length && a.every((x, i) => x === b[i]);
 }
 
-export async function verifyArbitrary(
-  proof: ArbitraryProof,
-  expected: { signer: string; chainId: string; data: string },
-): Promise<boolean> {
+export async function verifyArbitrary(proof: ArbitraryProof, expected: ArbitraryContent): Promise<boolean> {
   try {
     const { pubKey, signature } = proof.signature;
     if (pubKey.typeUrl !== PUBKEY_TYPE) return false;
@@ -42,7 +49,7 @@ export async function verifyArbitrary(
     if (pubkeyToAddress(encodeSecp256k1Pubkey(publicKey), "g") !== expected.signer) return false;
     const sig = fromBase64(signature);
     if (sig.length !== 64 || !isLowS(sig)) return false;
-    const bytes = serializeSignDoc(arbitrarySignDoc(expected.chainId, expected.signer, expected.data));
+    const bytes = serializeSignDoc(arbitrarySignDoc(expected));
     if (!sameBytes(serializeSignDoc(proof.signed as StdSignDoc), bytes)) return false;
     return await Secp256k1.verifySignature(Secp256k1Signature.fromFixedLength(sig), sha256(bytes), publicKey);
   } catch {
