@@ -44,7 +44,12 @@ async function call(name: string, args: Record<string, unknown> = {}, token?: st
   const r = await rpc("tools/call", { name, arguments: args }, token);
   if (!r.result) throw new Error(`${name}: HTTP ${r.httpStatus} ${r.body}`);
   if (r.result.isError) throw new Error(`${name}: tool error ${JSON.stringify(r.result.content)}`);
-  return r.result.structuredContent ?? JSON.parse(r.result.content[0].text);
+  const out = r.result.structuredContent ?? JSON.parse(r.result.content[0].text);
+  if (out.refusal?.code === "RATE_LIMITED") {
+    await new Promise((done) => setTimeout(done, Math.max(0, Date.parse(out.refusal.retry_after) - Date.now()) + 1000));
+    return call(name, args, token);
+  }
+  return out;
 }
 
 let failed = 0;

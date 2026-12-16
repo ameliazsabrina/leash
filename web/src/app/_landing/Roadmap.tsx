@@ -4,12 +4,12 @@ const ITEMS = [
   {
     tag: "live on testnet",
     title: "Payments within limits",
-    body: "Agents pay in GNOT and lshUSD, our test dollar, inside the allowance you set.",
+    body: "Agents pay in GNOT and lshUSD, our test dollar, inside the allowance you set. Our server pauses an agent after 5 refused payments in 10 minutes.",
   },
   {
     tag: "next",
-    title: "Dry runs and auto-pause",
-    body: "check_transfer tells an agent whether a payment would pass. Our server pauses an agent after a run of refusals.",
+    title: "Dry runs",
+    body: "check_transfer tells an agent whether a payment would pass, before it tries to pay.",
   },
   {
     tag: "planned",

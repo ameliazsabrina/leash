@@ -41,6 +41,8 @@ A refusal is a normal result: `{ "status": "refused", "refusal": { "code", "mess
 - `ErrOverLimit`: the period budget is used up; `retry_after` says when it resets. Tell the user.
 - `ErrOverTxCap`: never split a payment to get under the per-transfer cap unless the user explicitly says to.
 - `ErrRecipient`: never look for another route to pay a refused recipient.
+- `RATE_LIMITED`: wait until `retry_after`. You get 30 tool calls and 6 `transfer` calls a minute.
+- Repeated refusals pause you: after 5 refused payments in 10 minutes only the owner can resume you.
 - `ErrNoAllowance`, `ErrExpired`, `AGENT_PAUSED`, `LOW_GAS`, `ErrInsufficient`: stop and tell the user what the owner needs to do.
 
 ## Keys

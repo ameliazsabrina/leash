@@ -17,7 +17,7 @@ import { parseRefusal } from "@/server/chain/errors";
 import { findToken, fromBase, toBase } from "@/server/chain/tokens";
 import { collections, type ActivityDoc } from "@/server/db/collections";
 import { agentPageUrl, agentTokens, isoFromUnix, jsonResult, txUrl, type ToolContext } from "@/server/mcp/context";
-import { idempotencyKey, takeLock } from "@/server/mcp/guards";
+import { STREAK_MINUTES, STREAK_REFUSALS, idempotencyKey, pauseOnRefusalStreak, takeLock } from "@/server/mcp/guards";
 import { refusal, type Refusal } from "@/server/mcp/refusals";
 import { allowanceView } from "@/server/mcp/tools/get-allowance";
 
@@ -87,7 +87,13 @@ async function transfer(ctx: ToolContext, input: TransferInput): Promise<Transfe
   }
   const memo = input.memo ?? "";
 
-  if (agent.status === "paused") return refused(refusal("AGENT_PAUSED"));
+  if (agent.status === "paused") {
+    const detail =
+      agent.pausedReason === "refusal_streak"
+        ? `Leash paused this agent after ${STREAK_REFUSALS} refused payments in ${STREAK_MINUTES} minutes.`
+        : "The owner paused this agent.";
+    return refused(refusal("AGENT_PAUSED", { detail }));
+  }
 
   const key = idempotencyKey(input.idempotency_key, { token: t.key, to: input.to, amountBase, memo });
   const { activity } = await collections();
@@ -121,6 +127,7 @@ async function transfer(ctx: ToolContext, input: TransferInput): Promise<Transfe
 
     const finish = async (result: TransferResult, set: Partial<ActivityDoc>) => {
       await activity.updateOne({ _id: rowId }, { $set: { ...set, response: result, updatedAt: new Date() } });
+      if (set.result === "refused") await pauseOnRefusalStreak(agent);
       return result;
     };
     const refuse = (r: Refusal) => finish(refused(r), { result: "refused", errorCode: r.code });
