@@ -68,6 +68,9 @@ cd web/shortlink && npx wrangler pages deploy --branch main
 - **MCP SDK validator:** `next.config.ts` aliases `@modelcontextprotocol/server/_shims` to the SDK's
   workerd shim. The default Node shim uses Ajv, which compiles schemas with `new Function`, and
   Workers forbids that at load time.
+- **Chain RPC:** `next.config.ts` aliases `cross-fetch` to `src/lib/native-fetch.ts`. The gno client
+  uses `cross-fetch`, whose Node build (`node-fetch`) crashes on Workers before sending a request.
+  `next dev` doesn't show this, so check chain reads with `pnpm cf:preview`.
 - **Env files:** OpenNext bundles `.env`, `.env.local` and `.env.production[.local]` into the
   uploaded Worker. `scripts/cf-guard.mjs` makes `cf:deploy:*` and `cf:upload:*` refuse to run while
   any of those exist, so deploy from CI (or move them aside). Server config comes from wrangler
