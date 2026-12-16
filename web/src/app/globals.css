@@ -12,7 +12,7 @@
 @theme inline {
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-geist-mono);
-  --font-sans: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -185,46 +185,18 @@ body {
   }
 }
 
-.row-in {
-  animation: row-in 240ms steps(3, end) both;
+.stamp-in {
+  animation: stamp-in 180ms ease-out;
 }
 
-@keyframes row-in {
+@keyframes stamp-in {
   from {
-    opacity: 0;
-    transform: translateY(-0.5rem);
-  }
-}
-
-/* Hero payments drop into the realm once on load, then their result stamps on. */
-.hero-drop {
-  animation: hero-drop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.hero-stamp {
-  display: block;
-  transform-origin: left center;
-  animation: hero-stamp 200ms steps(2, end) both;
-}
-
-@keyframes hero-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-3rem);
-  }
-}
-
-@keyframes hero-stamp {
-  from {
-    opacity: 0;
-    transform: scale(1.5);
+    transform: scale(1.25);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-drop,
-  .hero-stamp,
-  .row-in,
+  .stamp-in,
   .crt .crt-grain {
     animation: none;
   }
@@ -275,5 +247,11 @@ body {
 @layer base {
   * {
     @apply border-border;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-[-0.03em];
   }
 }

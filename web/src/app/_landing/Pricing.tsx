@@ -2,9 +2,27 @@ import { SectionHead } from "./Window";
 
 // From docs/spec.md, Business model (D-019). Change both together.
 const PLANS = [
-  { name: "Free", price: "$0", agents: "2 agents", included: "200 confirmed transfers a month", over: "Transfers stop until next month" },
-  { name: "Pro", price: "$19 / month", agents: "25 agents", included: "10,000 confirmed transfers a month", over: "$0.003 per transfer above that" },
-  { name: "Scale", price: "$99 / month", agents: "Unlimited agents", included: "100,000 confirmed transfers a month", over: "$0.002 per transfer above that" },
+  {
+    name: "Free",
+    price: "$0",
+    agents: "2 agents",
+    included: "200 confirmed transfers a month",
+    over: "Transfers stop until next month",
+  },
+  {
+    name: "Pro",
+    price: "$19 / month",
+    agents: "25 agents",
+    included: "10,000 confirmed transfers a month",
+    over: "$0.003 per transfer above that",
+  },
+  {
+    name: "Scale",
+    price: "$99 / month",
+    agents: "Unlimited agents",
+    included: "100,000 confirmed transfers a month",
+    over: "$0.002 per transfer above that",
+  },
 ];
 
 export function Pricing() {
@@ -14,7 +32,7 @@ export function Pricing() {
         <SectionHead
           title="We charge for the hosted service."
           mark="The realm stays free."
-          lead="Only confirmed transfers count. A refusal is the product working, so refusals, dry runs and reads are free."
+          lead="Only confirmed transfers count."
         />
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {PLANS.map((p) => (
@@ -30,8 +48,8 @@ export function Pricing() {
           ))}
         </ul>
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ink/70">
-          Prices are in USD and settled in GNOT. Each agent pays its own network gas in GNOT, and we
-          add no markup. Billing starts after mainnet transfers unlock.
+          Prices are in USD and settled in GNOT. Each agent pays its own network
+          gas in GNOT.
         </p>
       </div>
     </section>
