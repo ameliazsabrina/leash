@@ -13,7 +13,8 @@ export interface AgentDoc {
   key: EncryptedKey;
   tokenKeys: string[];
   status: AgentStatus;
-  pausedReason?: string;
+  pausedReason?: "owner" | "refusal_streak";
+  resumedAt?: Date;
   createdAt: Date;
 }
 
@@ -35,6 +36,14 @@ export interface AgentLockDoc {
   _id: ObjectId;
   agentId: ObjectId;
   holder: string;
+  expiresAt: Date;
+}
+
+export interface RateCounterDoc {
+  _id: ObjectId;
+  agentId: ObjectId;
+  bucket: string;
+  count: number;
   expiresAt: Date;
 }
 
@@ -115,6 +124,7 @@ export interface Collections {
   oauthTokens: Collection<OAuthTokenDoc>;
   agentLocks: Collection<AgentLockDoc>;
   activity: Collection<ActivityDoc>;
+  rateCounters: Collection<RateCounterDoc>;
 }
 
 // Indexes are created once per isolate. Only the outcome is kept across requests,
@@ -132,6 +142,7 @@ export async function collections(): Promise<Collections> {
     oauthTokens: d.collection<OAuthTokenDoc>("oauthTokens"),
     agentLocks: d.collection<AgentLockDoc>("agentLocks"),
     activity: d.collection<ActivityDoc>("activity"),
+    rateCounters: d.collection<RateCounterDoc>("rateCounters"),
   };
   if (indexesReady) return c;
   await Promise.all([
@@ -151,6 +162,8 @@ export async function collections(): Promise<Collections> {
     c.agentLocks.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
     c.activity.createIndex({ agentId: 1, createdAt: -1 }),
     c.activity.createIndex({ agentId: 1, idempotencyKey: 1 }, { unique: true }),
+    c.rateCounters.createIndex({ agentId: 1, bucket: 1 }, { unique: true }),
+    c.rateCounters.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
   ]);
   indexesReady = true;
   return c;

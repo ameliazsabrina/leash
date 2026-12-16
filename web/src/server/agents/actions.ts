@@ -58,7 +58,7 @@ export async function setPaused(agent: AgentDoc, paused: boolean): Promise<void>
   const { agents } = await collections();
   await agents.updateOne(
     { _id: agent._id },
-    paused ? { $set: { status: "paused", pausedReason: "owner" } } : { $set: { status: "active" }, $unset: { pausedReason: "" } },
+    paused ? { $set: { status: "paused", pausedReason: "owner" } } : { $set: { status: "active", resumedAt: new Date() }, $unset: { pausedReason: "" } },
   );
 }
 
