@@ -18,11 +18,11 @@ export default function DashboardLayout({ children }: LayoutProps<"/">) {
       <header className="sticky top-0 z-40 bg-ink text-paper [--btn-shadow:var(--color-paper)]">
         <nav
           aria-label="Dashboard"
-          className="mx-auto flex h-14 w-full max-w-[76rem] items-center justify-between gap-4 px-5 sm:px-8"
+          className="mx-auto flex h-14 w-full max-w-[76rem] items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8"
         >
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <Link href="/" className="flex min-h-11 items-center" aria-label="Leash home">
-              <LeashLogo className="h-4 w-auto" />
+              <LeashLogo className="h-3 w-auto min-[360px]:h-4" />
             </Link>
             <DashboardNav items={NAV} />
           </div>

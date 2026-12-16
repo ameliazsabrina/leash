@@ -11,7 +11,7 @@ export default function NewAgentPage() {
   return (
     <>
       <PageHead eyebrow="agents / new" title="Create an agent" />
-      <Suspense fallback={<Skeleton className="h-96 w-full max-w-3xl" />}>
+      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <Flow />
       </Suspense>
     </>
