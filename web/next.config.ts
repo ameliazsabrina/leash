@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
     // so dev, tests and the deployed Worker validate the same way.
     resolveAlias: {
       "@modelcontextprotocol/server/_shims": "./node_modules/@modelcontextprotocol/server/dist/shimsWorkerd.mjs",
+      // The gno client calls the chain through cross-fetch, whose Node build (node-fetch)
+      // crashes in the Workers node:http layer: "Cannot read properties of null (reading 'has')".
+      "cross-fetch": "./src/lib/native-fetch.ts",
     },
     rules: {
       "*.css": {
