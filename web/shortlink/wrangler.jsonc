@@ -1,0 +1,7 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "gnoleash",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-13",
+  "services": [{ "binding": "LEASH_WEB", "service": "leash-web" }]
+}
